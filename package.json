@@ -6,6 +6,7 @@
   "license": "ISC",
   "scripts": {
     "dev": "node tools/dev-server.mjs",
+    "dev:lan": "node tools/dev-server.mjs --lan",
     "lint": "oxlint public/js tools",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

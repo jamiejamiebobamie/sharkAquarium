@@ -52,6 +52,10 @@ Finished items, newest first.
 
 - `public/js/sketch copy.js`, `bloodCloud2.png`, the first fish and shark sprite sheets, `shark-favicon.svg`, and the five old images the game loaded but never drew (`fish1Resized_BW`, `fish2Resized_BW`, `shark1Resized`, `shark2Resized`, `transparency`), with the old two-image animation code that loaded them.
 
+**Play on touch devices**
+
+- `npm run dev:lan` serves the game on the home network and prints the addresses to open on a phone or iPad (game, sprite viewer, `?device=iphone`). `npm run dev` now listens on this computer only, and a port already in use gives a clear message.
+
 **Project**
 
 - Prettier run over the existing code as its own commit (formatting only).

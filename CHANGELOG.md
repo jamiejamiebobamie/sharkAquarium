@@ -17,6 +17,7 @@ Built from the git history. Newest first.
 - Touch controls for phones and tablets (touch and hold to feed, drag to steer).
 - Speed cap now applies to every boid; blood clouds drawn once (lighter, as the art is); new sprite sizes (bigger squid, blood and ink clouds).
 - Sprite viewer: sizes per phone and tablet (with screen outlines), and adjustable hit areas for fish, sharks and the squid; the game uses the closest device's sizes.
+- `npm run dev:lan` to play on a phone or tablet on the same Wi-Fi.
 - README rewritten with a gameplay GIF, screenshots and credits.
 
 ## 2026-05-17

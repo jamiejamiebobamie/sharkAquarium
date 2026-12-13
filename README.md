@@ -39,6 +39,7 @@ The game is a static site: everything it serves is in `public/` (plain HTML and 
 ```sh
 npm install     # once
 npm run dev     # http://localhost:14000
+npm run dev:lan # also on your Wi-Fi: prints the addresses to open on a phone or tablet
 ```
 
 - **Deploy:** Netlify, from this GitHub repo. `netlify.toml` sets the publish folder to `public` with no build command.
