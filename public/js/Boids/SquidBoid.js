@@ -9,8 +9,8 @@ import { STEPS_PER_SECOND } from '../GameConfig.js';
 // Active (mouse held, sharks have eaten): it shoots at where it expects the player to be: a point
 // between the sharks and the cursor, moved ahead along its recent path, plus what it has learned
 // from how the player dodged its past shoots. A touch knocks fish loose.
-// Inactive (including the cooldown after a touch): greyed out, short shoots away from the sharks or
-// drifting about, always on screen.
+// Inactive: full colour, short shoots away from the sharks or drifting about, always on screen.
+// After a touch it's greyed out for the cooldown (hitCooldownMs) and jets away from that shark.
 //
 // Still a boid: separation from other squids and the soft walls steer it between shoots.
 // The sprite animates the whole time, faster while it's moving fast.
@@ -114,7 +114,8 @@ export class SquidBoid extends BaseBoid {
 
         if (isActive) this.checkSharkHit();
 
-        this.squidSprite.spriteSheet = isActive ? this.squidImgs.active : this.squidImgs.inactive;
+        // greyed out only while it's cooling down after a touch
+        this.squidSprite.spriteSheet = isRetreating ? this.squidImgs.inactive : this.squidImgs.active;
         // the sprite always animates; it pulses faster the faster the squid is moving
         const speedFrac = Math.min(1, this.velocity.mag() / Math.max(1, T.thrustActive * 0.5));
         this.squidSprite.updateAnimSpeed(T.animMsSlow + (T.animMsFast - T.animMsSlow) * speedFrac);

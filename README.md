@@ -8,7 +8,7 @@ A small browser game built on boids. Hold the mouse (or your finger) down and a 
 
 - **Click and hold** (or touch and hold) to send the sharks after the cursor. Fish near the cursor and a shark are eaten.
 - The sea turns red as the score goes up. Eat all 40 fish and the game-over shark appears; click again to play another round.
-- **Avoid the squid.** While you're hunting it comes after you: a touch knocks 3 eaten fish loose and leaves an ink cloud. Let go of the mouse and it greys out and keeps its distance.
+- **Avoid the squid.** While you're hunting it comes after you: a touch knocks 3 eaten fish loose and leaves an ink cloud. After a touch it greys out and jets away for a few seconds; let go of the mouse and it keeps its distance. Fish it knocks loose blink while they can't be eaten.
 
 ![The start screen](docs/media/start.png)
 

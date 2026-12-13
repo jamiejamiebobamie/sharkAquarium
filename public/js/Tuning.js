@@ -14,6 +14,7 @@ export const TUNING = {
         fleeDistance: 200, // px: sharks closer than this scare a fish
         feedingSpeedBonus: 2, // added to max speed while the player is feeding
         escapeGraceMs: 1200, // a fish knocked loose by the squid can't be eaten for this long
+        blinkMs: 110, // while it can't be eaten, the fish flashes pale every this many ms
     },
     shark: {
         sepMult: 2.7, // separation between sharks
@@ -31,12 +32,12 @@ export const TUNING = {
         hitCooldownMs: 3000, // after a touch, the squid jets off and can't touch again for this long
         // shoots: a fast jet, then coasting while the water slows it down
         shotIntervalActiveMs: 900, // ms of coasting between shoots while hunting
-        shotIntervalInactiveMs: 1800, // ms of coasting between shoots while greyed out
+        shotIntervalInactiveMs: 1800, // ms of coasting between shoots while not hunting
         shotIntervalRetreatMs: 450, // ms of coasting between shoots while fleeing after a touch
         windupMsActive: 380, // ms it turns to face its aim before a hunting shoot (the player's warning)
         windupMsInactive: 250, // ms it turns before any other shoot
         thrustActive: 20, // px per step at the start of the strongest hunting shoot
-        thrustInactive: 7, // px per step at the start of a greyed-out shoot (and the weakest hunting one)
+        thrustInactive: 7, // px per step at the start of a shoot while not hunting (and the weakest hunting one)
         thrustRetreat: 14, // px per step at the start of a shoot away from a shark it touched
         drag: 0.955, // speed kept each step (1/60 s): lower = shorter, snappier shoots
         turnRate: 0.15, // how quickly it turns to face its aim or its drift (0..1 per step)
@@ -48,7 +49,7 @@ export const TUNING = {
         learnRate: 0.35, // how much each dodge it sees changes its learned dodge (0..1)
         learnWeight: 1, // how much of the learned dodge it adds to its aim (0 = ignores past dodges)
         maxDodgeOffset: 160, // px: the most it shifts its aim for the learned dodge
-        avoidDistance: 300, // px: while greyed out, sharks closer than this make it shoot away
+        avoidDistance: 300, // px: while not hunting, sharks closer than this make it shoot away
         wallMargin: 90, // px from the screen edge where the squid starts turning back; aims stay inside it
         wallForce: 0.6, // how hard it turns back from the edge
         edgePad: 40, // px: the squid's centre never gets closer than this to an edge (about half its body)

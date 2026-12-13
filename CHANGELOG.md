@@ -13,6 +13,7 @@ Built from the git history. Newest first.
 - The squid is drawn larger (0.8×); "avoid the squid" added to the instructions.
 - Sprite viewer (dev): every sprite sheet side by side on the game's sea, with size sliders the game picks up.
 - Fixed: blood and ink clouds showed a straight edge as they faded, and blood clouds drew off-centre.
+- The squid is greyed out only during its cooldown after a touch (full colour otherwise); fish it knocks loose blink while they can't be eaten.
 - README rewritten with a gameplay GIF, screenshots and credits.
 
 ## 2026-05-17

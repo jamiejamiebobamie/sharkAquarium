@@ -287,6 +287,8 @@ const sketch = (p) => {
         TUNING,
         getFps: () => p.frameRate(),
         getSteps: () => gameClock.totalSteps, // movement steps since the page loaded
+        fishBoids: () => fishFlocks.flatMap(({ boids }) => boids), // for scripted checks
+        millis: () => p.millis(),
         get squidBoid() {
             return squidFlock.boids[0]; // for scripted checks of the squid's aim and learning
         },

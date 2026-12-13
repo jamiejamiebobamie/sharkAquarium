@@ -13,7 +13,7 @@ All of them load only on `localhost` or a LAN address (192.168.x.x, 10.x.x.x, 17
 | `?eat=<n>`           | add to the address, e.g. `http://localhost:14000/?eat=15`                          | Starts with n fish already eaten, to test the squid without playing.                                                                                                                                                                                                               |
 | `window.__sharkGame` | browser console                                                                    | `getState()` (score, squid, timers, blood clouds), `eatFish(n)`, `getFps()`, `TUNING`. Used by scripted browser checks.                                                                                                                                                            |
 | Sprite viewer        | `npm run dev`, open `http://localhost:14000/tools/sprite-viewer/`                  | Every sprite sheet animated side by side on the game's sea. Sea-colour slider (0 fish → all 40), view zoom, a show box and size slider per sprite. Sizes are kept on this computer and the game on localhost uses them; **Copy values** to paste into `public/js/SpriteSheets.js`. |
-| Sprite generator     | `python tools/sprites/make_sprites.py`                                             | Re-cuts the squid sheet from the Affinity export, makes the greyed-out (inactive) squid sheet, the blood cloud (padded, with its cut-off top and bottom faded out) and the ink cloud.                                                                                              |
+| Sprite generator     | `python tools/sprites/make_sprites.py`                                             | Re-cuts the squid sheet from the Affinity export, makes the greyed-out squid sheet (shown after a touch), the blood cloud (padded, with its cut-off top and bottom faded out) and the ink cloud.                                                                                   |
 
 ## End of Project Items
 
@@ -41,11 +41,11 @@ All of them load only on `localhost` or a LAN address (192.168.x.x, 10.x.x.x, 17
 **Playing**
 
 - [ ] Fish, sharks, scoreboard fade and ripples look the same as before the speed-up
-- [ ] Squid is greyed out and keeps away from the sharks while the mouse isn't held, even after the sharks have eaten
+- [ ] Squid is in full colour and keeps away from the sharks while the mouse isn't held, even after the sharks have eaten
 - [ ] The squid never leaves the screen (it slides along an edge if a shark pins it there)
 - [ ] Hold the mouse with fish eaten: the squid turns full colour and chases the sharks
-- [ ] A touch: score drops by 3, fish burst out where it happened, ink cloud, squid swims off greyed out
-- [ ] Release the mouse: the squid greys out again
+- [ ] A touch: score drops by 3, fish burst out where it happened and blink pale for 1.2 s (can't be eaten), ink cloud, squid jets off greyed out for 3 s
+- [ ] Release the mouse: the squid stops hunting and keeps its distance (still full colour)
 - [ ] Press twice quickly without releasing: the sharks circle at their normal speed (they used to speed up)
 
 **Game over**
@@ -60,7 +60,7 @@ All of them load only on `localhost` or a LAN address (192.168.x.x, 10.x.x.x, 17
 - [ ] The squid moves in shoots: a quick jet, then a slow coast; it turns to face its aim just before each one (P1.3)
 - [ ] While you hunt, its shoots land where you're heading, not where you were; dodging is possible but takes attention
 - [ ] Always dodge to the same side for a while: its shoots start landing on that side (tuner: set squid `showAim` to 1 to watch the crosshair)
-- [ ] Greyed out, it makes short, slow shoots away from the sharks and stays on screen
+- [ ] Not hunting, it makes short, slow shoots away from the sharks and stays on screen
 - [ ] Blood and ink clouds fade out with no straight edge at the top or bottom, and sit centred on where the fish was eaten
 - [ ] The squid's size (0.8×) looks right next to the sharks (P1.1); the sprite viewer opens and its sizes reach the game
 - [ ] The game feels the same speed in Chrome, Edge, Firefox and Safari, on a 60 Hz and a 120/144 Hz screen, and on a slow laptop (P1.5)
@@ -98,3 +98,8 @@ All of them load only on `localhost` or a LAN address (192.168.x.x, 10.x.x.x, 17
 - [ ] **P1.3 Squid moves in shoots.** Squids propel themselves one shoot at a time: a fast push at the start, then slow coasting. Still boid logic. The squid aims at where it expects the player to be, from the sharks' trajectory (the mouse position and the sharks' average position), and learns from the player's past dodges, so the player has to dodge it. The sprite keeps animating throughout (not a still image); the shoots aren't driven by the sprite's frames, and there's no blink before a shoot.
 - [ ] **P1.4 README.** Media and up-to-date info, including the use of Claude Code; credit the images as generated with Nano Banana through Google Gemini.
 - [ ] **P1.5 Same game speed on every computer.** The game runs faster or slower depending on the computer and browser. Make it step at a fixed speed whatever the hardware or browser.
+
+### Playtest 2 (2026-12-13)
+
+- [ ] **P2.1 Squid colour.** No greyed-out look while the squid is just not hunting (mouse not held): it stays in full colour. The greyed-out look is used only for the cooldown after it touches a shark.
+- [ ] **P2.2 Blinking fish.** Fish knocked loose by the squid blink while they can't be eaten (the 1.2 s grace), like flashing arcade enemies, so the player knows they're safe for the moment. They switch between their colour and a pale flash every 110 ms (`blinkMs` in the tuner).

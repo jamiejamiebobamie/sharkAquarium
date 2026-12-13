@@ -1,6 +1,9 @@
 import { BaseBoid } from './Boid.js';
 import { TUNING } from '../Tuning.js';
 
+// the fish sheet without a tint: pale beige, so it stands out from the purple fish
+const FLASH_TINT = [255, 255, 255];
+
 export class FishBoid extends BaseBoid {
     constructor({
         p,
@@ -133,8 +136,20 @@ export class FishBoid extends BaseBoid {
         }
         const [r, g, b] = tintColor;
         // this.p.image(this.getFishImg(), 0, 0);
-        this.gameFishSprite.draw(this.p.millis(), { tint: [r, g, b], alpha: this.tintColor[3] });
+        const now = this.p.millis();
+        if (this.getIsFlashing(now)) {
+            this.gameFishSprite.draw(now, { tint: FLASH_TINT, alpha: 255 });
+        } else {
+            this.gameFishSprite.draw(now, { tint: [r, g, b], alpha: this.tintColor[3] });
+        }
         this.p.pop();
+    }
+
+    // a fish knocked loose by the squid can't be eaten yet: it blinks between its colour and a pale flash
+    getIsFlashing(now) {
+        if (!this.safeUntil || now >= this.safeUntil) return false;
+        const blinkMs = Math.max(1, TUNING.fish.blinkMs);
+        return Math.floor((this.safeUntil - now) / blinkMs) % 2 === 0;
     }
 
     flee() {
