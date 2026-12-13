@@ -8,6 +8,12 @@ Built from the git history. Newest first.
 - Much faster: tinted sprites are cached instead of re-tinted every frame (11–18 FPS → 60).
 - Fixed: phone viewport, a timer leak per eaten fish, sharks circling faster after a double press, reset without a fresh click from the second game on.
 - Static site for Netlify (Node server removed); dev tuner, oxlint and Prettier added.
+- The squid moves in shoots (a fast jet, then coasting) and aims where it expects the player to be, learning from how they dodge. It turns to face its aim just before each shoot.
+- Same game speed on every computer and screen: movement runs in fixed steps, 60 per second.
+- The squid is drawn larger (0.8×); "avoid the squid" added to the instructions.
+- Sprite viewer (dev): every sprite sheet side by side on the game's sea, with size sliders the game picks up.
+- Fixed: blood and ink clouds showed a straight edge as they faded, and blood clouds drew off-centre.
+- README rewritten with a gameplay GIF, screenshots and credits.
 
 ## 2026-05-17
 

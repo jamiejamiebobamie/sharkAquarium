@@ -24,4 +24,5 @@ yarn-debug.log*
 yarn-error.log*
 
 # review screenshots and renders (see game-patterns doc)
-media/
+# local screenshots and test captures (docs/media/ is committed: README images)
+/media/

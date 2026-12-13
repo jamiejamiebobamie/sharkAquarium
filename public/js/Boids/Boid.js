@@ -1,3 +1,7 @@
+// a boid that moved further than this in one step was teleported (wrapped round an edge or
+// respawned): draw it where it is rather than sliding it across the screen
+const TELEPORT_DISTANCE = 100;
+
 class P5Boid {
     constructor({ p, getWidth }) {
         this.p = p;
@@ -36,6 +40,24 @@ export class BaseBoid extends P5Boid {
 
         this.circleRadius = 50;
         this.dieRadius = this.circleRadius;
+    }
+
+    // One fixed-length movement step (see FixedStepClock). Subclasses do their steering here.
+    step() {}
+
+    // Draw where the boid is between its last two steps, so movement looks smooth on screens that
+    // draw faster than the game steps. alpha: 0 = previous step's position, 1 = latest.
+    renderAt(alpha) {
+        const prev = this.prevPosition;
+        const jumped = !prev || p5.Vector.dist(prev, this.position) > TELEPORT_DISTANCE; // wrapped or respawned
+        if (jumped || alpha >= 1) {
+            this.render();
+            return;
+        }
+        const latest = this.position;
+        this.position = p5.Vector.lerp(prev, latest, alpha);
+        this.render();
+        this.position = latest;
     }
 
     getIsImgChange() {

@@ -4,10 +4,20 @@ export class Flock {
         this.boids = [];
     }
 
-    run(params) {
-        for (var i = 0; i < this.boids.length; i++) {
-            this.boids[i].run(params);
-        }
+    // every boid moves one fixed step (see FixedStepClock)
+    step() {
+        this.boids.forEach((boid) => {
+            if (boid.isDead) return;
+            boid.prevPosition = boid.position.copy();
+            boid.step();
+        });
+    }
+
+    // alpha: how far between the last two steps to draw each boid
+    render(alpha = 1) {
+        this.boids.forEach((boid) => {
+            if (!boid.isDead) boid.renderAt(alpha);
+        });
     }
 
     addBoid(boid) {
@@ -53,12 +63,6 @@ export class FishFlock extends Flock {
         super(p);
         this.sharks = null;
         this.index = index; // for fish group color
-    }
-
-    run(params) {
-        for (var i = 0; i < this.boids.length; i++) {
-            if (!this.boids[i].isDead) this.boids[i].run(params);
-        }
     }
 
     // spawnAt (optional): { x, y } to respawn at, e.g. fish escaping a shark hit by a squid

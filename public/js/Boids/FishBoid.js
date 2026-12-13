@@ -62,7 +62,7 @@ export class FishBoid extends BaseBoid {
         return this.lastImage;
     }
 
-    run() {
+    step() {
         const isFeeding = this.getAreSharksFeeding();
         this.flock(this.FlockRef.boids.filter(({ isDead }) => !isDead));
         this.update();
@@ -81,7 +81,6 @@ export class FishBoid extends BaseBoid {
             this.gameFishSprite.updateAnimSpeed(animSpeed);
         }
         this.borders();
-        this.render();
     }
 
     flock(boids) {

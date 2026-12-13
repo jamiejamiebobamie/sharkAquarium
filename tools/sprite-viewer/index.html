@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Sprite viewer · Shark Aquarium</title>
+        <link rel="icon" type="image/png" href="/images/favicons/favicon-96x96.png" sizes="96x96" />
+        <link rel="stylesheet" href="./viewer.css" />
+    </head>
+
+    <body>
+        <canvas id="stage"></canvas>
+        <aside id="controls">
+            <h1>Sprite viewer</h1>
+            <label class="row">
+                <span>Sea colour</span>
+                <input id="progress" type="range" min="0" max="40" step="1" value="0" />
+                <output id="progress-out"></output>
+            </label>
+            <label class="row">
+                <span>View zoom</span>
+                <input id="zoom" type="range" min="0.1" max="2" step="0.05" value="1" />
+                <output id="zoom-out"></output>
+            </label>
+            <label class="check"><input id="tint" type="checkbox" checked /> In-game tint (fish, sharks)</label>
+            <label class="check"><input id="inactive" type="checkbox" /> Squid greyed out (not hunting)</label>
+            <h2>Sizes</h2>
+            <div id="sizes"></div>
+            <div class="actions">
+                <button id="copy" type="button">Copy values</button>
+                <button id="reset" type="button">Reset</button>
+                <a href="/" target="_blank">Open the game</a>
+            </div>
+            <textarea id="copy-box" rows="8" hidden></textarea>
+            <p class="note">
+                Sizes are kept on this computer and used by the game on localhost (reload it). To keep them for good,
+                Copy values and paste them into <code>public/js/SpriteSheets.js</code>.
+            </p>
+        </aside>
+        <script type="module" src="./viewer.js"></script>
+    </body>
+</html>

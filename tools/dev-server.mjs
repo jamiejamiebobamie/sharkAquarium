@@ -5,6 +5,9 @@
 //
 // It also listens on the LAN (for testing on a phone or iPad at http://<this PC's IP>:14000);
 // the dev tuner turns on for localhost and LAN addresses only.
+//
+// Dev pages that must never be deployed live outside public/ and are served here only:
+//   /tools/sprite-viewer/  -> tools/sprite-viewer/  (every sprite sheet, with size sliders)
 
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -12,6 +15,10 @@ import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('../public', import.meta.url)));
+// URL prefix -> folder, for dev-only pages
+const DEV_PAGES = {
+    '/tools/sprite-viewer/': resolve(fileURLToPath(new URL('./sprite-viewer', import.meta.url))),
+};
 const PORT = Number(process.env.PORT) || 14000;
 const TYPES = {
     '.html': 'text/html; charset=utf-8',
@@ -30,8 +37,10 @@ createServer(async (req, res) => {
     try {
         let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
         if (path.endsWith('/')) path += 'index.html';
-        const file = normalize(join(ROOT, path));
-        if (!file.startsWith(ROOT)) throw new Error('outside public/');
+        const prefix = Object.keys(DEV_PAGES).find((p) => path.startsWith(p));
+        const base = prefix ? DEV_PAGES[prefix] : ROOT;
+        const file = normalize(join(base, prefix ? path.slice(prefix.length) : path));
+        if (!file.startsWith(base)) throw new Error('outside the served folder');
         if (!(await stat(file)).isFile()) throw new Error('not a file');
         res.writeHead(200, {
             'Content-Type': TYPES[extname(file).toLowerCase()] || 'application/octet-stream',

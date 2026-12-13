@@ -44,7 +44,7 @@ export class SharkBoid extends BaseBoid {
         return this.lastImage;
     }
 
-    run() {
+    step() {
         const isFeeding = this.getAreSharksFeeding();
 
         this.flock(this.FlockRef.boids);
@@ -69,8 +69,6 @@ export class SharkBoid extends BaseBoid {
             // const animSpeed = this.velocity.mag() / this.maxSpeed * 1000;
             // this.gameSharkSprite.updateAnimSpeed(animSpeed);
         }
-
-        this.render();
     }
 
     flock(boids) {

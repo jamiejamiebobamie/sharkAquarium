@@ -26,7 +26,14 @@ Finished items, newest first.
 - Background gradient built only when its colours change; the extra full-screen fill under it removed.
 - Ripple colour worked out once per frame instead of once per ripple.
 
+**Blood cloud edge** (Jamie's report)
+
+- The blood-cloud art ran into the top and bottom of its sheet, so the cloud ended in a straight line as it faded. The sprite generator now makes `blood_cloud_sprite_sheet.png`: each frame gets 32 px of room above and below, and the cut-off rows fade out over 28 px. The ink cloud is built from it, so it's fixed too.
+- B9 (blood-cloud half): the sheet was read as 7 frames of 352×385; it's 6 of 352×192 (now 352×256 with the room added), so clouds also draw centred now.
+
 **Project**
+
+- Prettier run over the existing code as its own commit (formatting only).
 
 - Static site for Netlify: `public/index.html`, `netlify.toml`; the Express server, Procfile and handlebars views removed. Node is now only for dev tools.
 - Dev tools: tuner (U), `?eat=`, `window.__sharkGame`, all on localhost / LAN only.

@@ -1,37 +1,85 @@
-This is a repository for a project that utilizes the p5.js boid-simulation code found here:
+# Shark Aquarium
 
-https://p5js.org/examples/simulate-flocking.html
+A small browser game built on boids. Hold the mouse (or your finger) down and a school of hammerhead sharks hunts the fish around the cursor. Eat all 40 to win, and keep away from the squid.
+
+![Sharks hunting fish around the cursor while the squid shoots in](docs/media/gameplay.gif)
+
+## How to play
+
+- **Click and hold** (or touch and hold) to send the sharks after the cursor. Fish near the cursor and a shark are eaten.
+- The sea turns red as the score goes up. Eat all 40 fish and the game-over shark appears; click again to play another round.
+- **Avoid the squid.** While you're hunting it comes after you: a touch knocks 3 eaten fish loose and leaves an ink cloud. Let go of the mouse and it greys out and keeps its distance.
+
+![The start screen](docs/media/start.png)
+
+## The squid
+
+The squid moves like a real one, in shoots: a fast jet, then a slow coast as the water drags it to a stop. Before each shoot it turns to face where it's going. That's your cue to dodge.
+
+It aims at where it expects you to be, not where you are:
+
+- **Where you are:** a point between the sharks' average position and the cursor.
+- **Where you're heading:** that point's recent speed and direction, projected ahead by about the time the shoot takes to arrive.
+- **How you dodge:** after each shoot it checks where you went compared with its prediction, measured along and across the shoot. It folds that into its next aims, so if you always dodge to the same side, it learns to aim there.
+
+![The squid lining up a shoot; the dev crosshair shows its aim](docs/media/squid_aim.png)
+
+## Boids
+
+Boids are autonomous agents that copy the flocking of schools of fish and flocks of birds. Each one follows three simple rules: separation (don't crowd), alignment (head the way your neighbours head) and cohesion (stay near the group). The fish, sharks and squid are all boids with extra rules layered on: fish flee sharks, sharks circle the cursor, and the squid shoots.
+
+The flocking started from the [p5.js flocking example](https://p5js.org/examples/simulate-flocking.html), itself based on Daniel Shiffman's _The Nature of Code_.
+
+The game plays at the same speed on every computer and screen: movement runs in fixed steps, 60 per second, whatever the frame rate. A slow laptop runs extra steps to keep up, and a fast screen draws between steps so the motion stays smooth.
 
 ## Running it
 
-The game is a static site: everything it serves is in `public/` (plain HTML and JS modules, with p5.js from a CDN). There is no build step.
+The game is a static site: everything it serves is in `public/` (plain HTML and JavaScript modules, with p5.js 0.6 from a CDN). There is no build step. Node is only used for the local dev server and checks.
 
-- **Play locally:** `npm install` once, then `npm run dev` and open http://localhost:14000. Press **U** for the dev tuner (localhost and LAN addresses only).
-- **Deploy:** Netlify, from the GitHub repo. `netlify.toml` sets the publish folder to `public` with no build command.
-- **Checks:** `npm run lint` (oxlint), `npm run format` (Prettier).
-- **Docs:** open work is in [docs/BACKLOG.md](docs/BACKLOG.md), finished work in [docs/DONE.md](docs/DONE.md), history in [CHANGELOG.md](CHANGELOG.md).
+```sh
+npm install     # once
+npm run dev     # http://localhost:14000
+```
 
-Touch and hold the mouse or screen (if viewing the site on a mobile device) to control the shark.
-When the shark collides with the fish, the fish disappear (as if eaten).
+- **Deploy:** Netlify, from this GitHub repo. `netlify.toml` sets the publish folder to `public` with no build command.
+- **Checks:** `npm run lint` (oxlint), `npm run format:check` / `npm run format` (Prettier).
 
-Boids are the name given to autonomous agents that simulate the flocking behavior found in the natural world, such as in schools of fish and flocks of pigeons. Boids operate individually, but demonstrate the same principles of cohesion, separation, and direction throughout the flock.
+## Dev tools
 
-If you wish to contribute to this project feel free to fork this project and begin working on boid.js found in the public/js folder.
+These load only on `localhost` or a LAN address, never on the live site.
 
-To-Do's:
+| Tool                 | How to open                                   | What it's for                                                                                                                                                                              |
+| -------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Tuner                | press **U** in the game                       | A live slider for every number in `public/js/Tuning.js` (fish, sharks, squid). Values are kept between reloads; **Copy values** gives JSON to paste back into `Tuning.js`.                 |
+| Sprite viewer        | `http://localhost:14000/tools/sprite-viewer/` | Every sprite sheet animated side by side on the game's sea, with a sea-colour slider (0 to 40 fish eaten) and a size slider for each sprite. The game on localhost uses the sizes you set. |
+| `?eat=<n>`           | e.g. `http://localhost:14000/?eat=15`         | Starts with n fish already eaten.                                                                                                                                                          |
+| `window.__sharkGame` | browser console                               | `getState()`, `eatFish(n)`, `getFps()`, `TUNING`. Used by scripted browser checks.                                                                                                         |
+| Sprite generator     | `python tools/sprites/make_sprites.py`        | Cuts the squid sheet, and makes the greyed-out squid, the blood cloud and the ink cloud.                                                                                                   |
 
-    Optimize the shark's behavior. As of now the shark is part of its own flock, which is unnecessary.
+<p>
+  <img src="docs/media/tuner.png" alt="The tuner: sliders for every fish, shark and squid number" width="49%">
+  <img src="docs/media/sprite_viewer.png" alt="The sprite viewer: every sprite sheet on the game's sea, with size sliders" width="49%">
+</p>
 
-    Remove fish objects from flock on being eaten. As of now they simply become transparent.
+## Project layout
 
-    Add obstacles and enemies to the 'aquarium'.
+```
+public/            the site Netlify serves
+  index.html
+  js/sketch.js     game setup and the draw loop
+  js/Boids/        BaseBoid, FishBoid, SharkBoid, SquidBoid
+  js/Tuning.js     every gameplay number (the tuner edits these)
+  js/SpriteSheets.js  each sprite sheet's frames and size
+  images/          sprites, scoreboard, favicons
+tools/             dev server, sprite viewer, sprite generator
+docs/              backlog, finished work, README media
+```
 
-    Add more fish to the flock when the player has eaten them all.
+Open work is in [docs/BACKLOG.md](docs/BACKLOG.md), finished work in [docs/DONE.md](docs/DONE.md), and history in [CHANGELOG.md](CHANGELOG.md).
 
-    Determine why the fish line-up diagonally across the screen when the player controls the shark...
+## Credits
 
-    The original code from https://p5js.org/examples/simulate-flocking.html can be found in the boids.js file in the main folder of this repo.
-
-    The 'boi.js' file (also in the main folder) is an attempt at re-writing the boids.js file without the p5.js methods, in order to port it to other html graphics api's such as Canvas or Phaser3.
-
-If you are interested in the project, please feel free to email me at jamie.mccrory@students.makeschool.com
+- **Flocking:** the [p5.js flocking example](https://p5js.org/examples/simulate-flocking.html), after Daniel Shiffman's _The Nature of Code_.
+- **Images:** generated with Nano Banana through Google Gemini.
+- **Development:** the 2026 update (the squid, the speed work, the fixed game speed, and the tuner and sprite viewer) was built with [Claude Code](https://claude.com/claude-code), Anthropic's coding agent.
+- **Library:** [p5.js](https://p5js.org/).

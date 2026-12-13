@@ -85,7 +85,7 @@ body {
 
 #dev-panel .dev-panel-row {
     display: grid;
-    grid-template-columns: 130px 1fr 64px;
+    grid-template-columns: 170px 1fr 64px; /* 170px fits the longest key, shotIntervalInactiveMs */
     gap: 6px;
     align-items: center;
 }
