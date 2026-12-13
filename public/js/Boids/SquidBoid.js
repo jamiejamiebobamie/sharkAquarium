@@ -1,6 +1,7 @@
 import { BaseBoid } from './Boid.js';
 import { TUNING } from '../Tuning.js';
 import { STEPS_PER_SECOND } from '../GameConfig.js';
+import { SPRITE_SHEETS } from '../SpriteSheets.js';
 
 // The squid moves in shoots, like a real squid: a fast jet, then a slow coast as the water drags it
 // to a stop. Each shoot goes: coast → windup (it turns to face where it's about to go: the player's
@@ -115,7 +116,8 @@ export class SquidBoid extends BaseBoid {
         if (isActive) this.checkSharkHit();
 
         // greyed out only while it's cooling down after a touch
-        this.squidSprite.spriteSheet = isRetreating ? this.squidImgs.inactive : this.squidImgs.active;
+        // (asked again: a touch this step starts the cooldown)
+        this.squidSprite.spriteSheet = this.getIsRetreating() ? this.squidImgs.inactive : this.squidImgs.active;
         // the sprite always animates; it pulses faster the faster the squid is moving
         const speedFrac = Math.min(1, this.velocity.mag() / Math.max(1, T.thrustActive * 0.5));
         this.squidSprite.updateAnimSpeed(T.animMsSlow + (T.animMsFast - T.animMsSlow) * speedFrac);
@@ -324,7 +326,9 @@ export class SquidBoid extends BaseBoid {
 
     checkSharkHit() {
         const shark = this.getNearestShark();
-        if (!shark || p5.Vector.dist(this.position, shark.position) >= TUNING.squid.hitRadius) return;
+        // a touch: the squid's and the shark's hit circles overlap (sprite viewer: hit areas)
+        const touchDistance = SPRITE_SHEETS.squid.hitRadius + SPRITE_SHEETS.shark.hitRadius;
+        if (!shark || p5.Vector.dist(this.position, shark.position) >= touchDistance) return;
         this.retreatUntil = this.p.millis() + TUNING.squid.hitCooldownMs;
         this.retreatFrom = shark.position.copy();
         this.pendingShots = []; // it hit: nothing to learn from those

@@ -31,6 +31,27 @@ Finished items, newest first.
 - The blood-cloud art ran into the top and bottom of its sheet, so the cloud ended in a straight line as it faded. The sprite generator now makes `blood_cloud_sprite_sheet.png`: each frame gets 32 px of room above and below, and the cut-off rows fade out over 28 px. The ink cloud is built from it, so it's fixed too.
 - B9 (blood-cloud half): the sheet was read as 7 frames of 352×385; it's 6 of 352×192 (now 352×256 with the room added), so clouds also draw centred now.
 
+**Playtest 3**
+
+- Sprite sizes from the sprite viewer: squid 1.56×, blood cloud 0.87×, ink cloud 1.52×.
+- B8: blood clouds were drawn twice per frame; now once (they're lighter, as the art is).
+- B6: the speed cap now applies (it was `limit(NaN)`, so no cap). Fish no longer spike to 25 px per step (cap ~8.5); average speeds barely changed.
+- Game speed: a `gameSpeed` tuner value (dev only) scales the steps per second: 0.5, 1, 2, or 0 to pause movement.
+- B9 (game-over shark): its empty 9th frame is intended (the shark vanishes before the end text). Kept; frames past the sheet's edge are now skipped rather than drawn.
+- Touch controls: touch and hold feeds, dragging steers, lifting stops; the page can't scroll, zoom or open a long-press menu; a tap resets after game over; the start text says "touch and hold" on touch screens.
+- README: the old email address was removed in the rewrite.
+
+**Playtest 4**
+
+- Sprite viewer: a device list (desktop, iPhone SE, iPhone 15/16, iPhone Pro Max, Pixel 8, iPad mini, iPad Air, iPad Pro) with a landscape option. A device shows its screen outline, with sprites cut off where the screen ends, and keeps its own sizes, saved as you change them. **Copy values** exports every device's sizes as `DEVICE_SIZES`.
+- The game uses those sizes: desktop on a computer, and the closest device on a touch screen (`?device=<key>` on localhost).
+- Hit areas: fish, sharks and the squid have a hit radius (a gold circle in the viewer, with a slider per device). A shark eats a fish, and the squid touches a shark, when their circles overlap. The defaults keep the old distances. The squid's touch distance moved from the tuner to the viewer.
+- Fixed: on the step the squid touched a shark it was still drawn in colour for one frame.
+
+**Unused files deleted** (Jamie confirmed)
+
+- `public/js/sketch copy.js`, `bloodCloud2.png`, the first fish and shark sprite sheets, `shark-favicon.svg`, and the five old images the game loaded but never drew (`fish1Resized_BW`, `fish2Resized_BW`, `shark1Resized`, `shark2Resized`, `transparency`), with the old two-image animation code that loaded them.
+
 **Project**
 
 - Prettier run over the existing code as its own commit (formatting only).

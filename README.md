@@ -6,7 +6,7 @@ A small browser game built on boids. Hold the mouse (or your finger) down and a 
 
 ## How to play
 
-- **Click and hold** (or touch and hold) to send the sharks after the cursor. Fish near the cursor and a shark are eaten.
+- **Click and hold** (or touch and hold on a phone or tablet, dragging your finger to steer) to send the sharks after the cursor. Fish near the cursor and a shark are eaten.
 - The sea turns red as the score goes up. Eat all 40 fish and the game-over shark appears; click again to play another round.
 - **Avoid the squid.** While you're hunting it comes after you: a touch knocks 3 eaten fish loose and leaves an ink cloud. After a touch it greys out and jets away for a few seconds; let go of the mouse and it keeps its distance. Fish it knocks loose blink while they can't be eaten.
 
@@ -48,13 +48,14 @@ npm run dev     # http://localhost:14000
 
 These load only on `localhost` or a LAN address, never on the live site.
 
-| Tool                 | How to open                                   | What it's for                                                                                                                                                                              |
-| -------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Tuner                | press **U** in the game                       | A live slider for every number in `public/js/Tuning.js` (fish, sharks, squid). Values are kept between reloads; **Copy values** gives JSON to paste back into `Tuning.js`.                 |
-| Sprite viewer        | `http://localhost:14000/tools/sprite-viewer/` | Every sprite sheet animated side by side on the game's sea, with a sea-colour slider (0 to 40 fish eaten) and a size slider for each sprite. The game on localhost uses the sizes you set. |
-| `?eat=<n>`           | e.g. `http://localhost:14000/?eat=15`         | Starts with n fish already eaten.                                                                                                                                                          |
-| `window.__sharkGame` | browser console                               | `getState()`, `eatFish(n)`, `getFps()`, `TUNING`. Used by scripted browser checks.                                                                                                         |
-| Sprite generator     | `python tools/sprites/make_sprites.py`        | Cuts the squid sheet, and makes the greyed-out squid, the blood cloud and the ink cloud.                                                                                                   |
+| Tool                 | How to open                                   | What it's for                                                                                                                                                                                                                                                  |
+| -------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tuner                | press **U** in the game                       | A live slider for every number in `public/js/Tuning.js` (fish, sharks, squid). Values are kept between reloads; **Copy values** gives JSON to paste back into `Tuning.js`.                                                                                     |
+| Sprite viewer        | `http://localhost:14000/tools/sprite-viewer/` | Every sprite sheet animated side by side on the game's sea, with a size slider for each, and the hit area of the fish, sharks and squid. Pick a phone or tablet to see its screen outline and give it its own sizes; the game uses the closest device's sizes. |
+| Game speed           | tuner: **game → gameSpeed**                   | 1 normal, 0.5 half, 2 double, 0 pauses movement.                                                                                                                                                                                                               |
+| `?eat=<n>`           | e.g. `http://localhost:14000/?eat=15`         | Starts with n fish already eaten.                                                                                                                                                                                                                              |
+| `window.__sharkGame` | browser console                               | `getState()`, `eatFish(n)`, `getFps()`, `TUNING`. Used by scripted browser checks.                                                                                                                                                                             |
+| Sprite generator     | `python tools/sprites/make_sprites.py`        | Cuts the squid sheet, and makes the greyed-out squid, the blood cloud and the ink cloud.                                                                                                                                                                       |
 
 <p>
   <img src="docs/media/tuner.png" alt="The tuner: sliders for every fish, shark and squid number" width="49%">

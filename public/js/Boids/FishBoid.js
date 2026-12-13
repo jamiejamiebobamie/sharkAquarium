@@ -1,5 +1,6 @@
 import { BaseBoid } from './Boid.js';
 import { TUNING } from '../Tuning.js';
+import { SPRITE_SHEETS } from '../SpriteSheets.js';
 
 // the fish sheet without a tint: pale beige, so it stands out from the purple fish
 const FLASH_TINT = [255, 255, 255];
@@ -15,14 +16,10 @@ export class FishBoid extends BaseBoid {
         maxSpeed,
         doDeathLogic = () => {},
         flockShark,
-        imgs = { fish1: undefined, fish2: undefined, trans: undefined },
     }) {
         super({ p, getWidth, FlockRef, maxSpeed, flockShark, getAreSharksFeeding, getIsGameOver });
         this.borderAmt = 20.0;
         this.isDead = false;
-
-        this.imgs = imgs; // anim info
-        this.lastImage = imgs.fish1; // anim info
 
         this.tintColor = [this.p.random(30, 50), this.p.random(0, 25), this.p.random(80, 125), this.p.random(100, 255)];
 
@@ -51,18 +48,6 @@ export class FishBoid extends BaseBoid {
         }
         this.isDead = false;
         return true;
-    }
-
-    getFishImg() {
-        const isChange = this.getIsImgChange();
-        if (this.isDead) {
-            return this.imgs.trans;
-        }
-        if (isChange) {
-            const lastImg = this.lastImage;
-            this.lastImage = lastImg == this.imgs.fish1 ? this.imgs.fish2 : this.imgs.fish1;
-        }
-        return this.lastImage;
     }
 
     step() {
@@ -101,7 +86,9 @@ export class FishBoid extends BaseBoid {
         for (var i = 0; i < this.flockShark.boids.length; i++) {
             var distToMouse = p5.Vector.dist(this.position, this.p.createVector(this.p.mouseX, this.p.mouseY));
             var distToShark = p5.Vector.dist(this.position, this.flockShark.boids[i].position);
-            const death = distToMouse < this.dieRadius * 2 && distToShark < this.dieRadius;
+            // near the cursor, and the fish's and shark's hit circles overlap (sprite viewer: hit areas)
+            const biteDistance = SPRITE_SHEETS.fish.hitRadius + SPRITE_SHEETS.shark.hitRadius;
+            const death = distToMouse < this.dieRadius * 2 && distToShark < biteDistance;
             if (death) {
                 died = death || died;
                 this.isDead = true;
@@ -135,7 +122,6 @@ export class FishBoid extends BaseBoid {
             tintColor[tintColor.length - this.FlockRef.index] -= 115;
         }
         const [r, g, b] = tintColor;
-        // this.p.image(this.getFishImg(), 0, 0);
         const now = this.p.millis();
         if (this.getIsFlashing(now)) {
             this.gameFishSprite.draw(now, { tint: FLASH_TINT, alpha: 255 });

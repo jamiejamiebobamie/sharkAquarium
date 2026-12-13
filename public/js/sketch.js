@@ -8,7 +8,7 @@ import { Scoreboard } from './Scoreboard.js';
 import { Timers } from './Timers.js';
 import { FixedStepClock } from './FixedStepClock.js';
 import { TUNING } from './Tuning.js';
-import { SPRITE_SHEETS, applySavedSpriteScales } from './SpriteSheets.js';
+import { SPRITE_SHEETS, applyDeviceSizes } from './SpriteSheets.js';
 import {
     NUM_FISH_FLOCKS,
     NUM_FISH,
@@ -32,11 +32,6 @@ const IS_DEV =
 const sheetImgs = {}; // sheetImgs[key] for every entry in SPRITE_SHEETS
 var fishFlocks;
 var flockShark;
-let fish1;
-let fish2;
-let shark1;
-let shark2;
-let trans;
 let fishScoreBoardImg;
 let squidInactiveImg;
 // IMGS - - - - IMGS
@@ -77,8 +72,16 @@ let progress = 0;
 let fishRespawnTimeout = [];
 let squidFlock;
 let inkClouds = [];
+let sizesDevice = 'desktop'; // which DEVICES entry the sprite sizes came from (SpriteSheets.js)
 let squidTouches = 0; // this game's squid touches (dev state only)
-const gameClock = new FixedStepClock({ stepsPerSecond: STEPS_PER_SECOND, maxStepsPerFrame: MAX_STEPS_PER_FRAME });
+// a phone or tablet (a finger, not a mouse, is the main pointer): changes the start instructions
+const IS_TOUCH_SCREEN = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
+const gameClock = new FixedStepClock({
+    stepsPerSecond: STEPS_PER_SECOND,
+    maxStepsPerFrame: MAX_STEPS_PER_FRAME,
+    getSpeed: () => TUNING.game.gameSpeed, // a tuner value; always 1 on the live site
+});
 const timers = new Timers(); // every timeout/interval the game starts; resetGame() clears them all
 let backgroundGradient; // cached: rebuilt only when its colours or the window height change
 let backgroundGradientKey;
@@ -195,16 +198,12 @@ const sketch = (p) => {
     };
 
     p.preload = () => {
-        if (IS_DEV) applySavedSpriteScales(); // sizes set in the sprite viewer (localhost only)
+        // this screen's sprite sizes and hit areas (on localhost: the sprite viewer's, and ?device=<key>)
+        sizesDevice = applyDeviceSizes({ isDev: IS_DEV });
         Object.entries(SPRITE_SHEETS).forEach(([key, { path }]) => {
             sheetImgs[key] = p.loadImage(path);
         });
         squidInactiveImg = p.loadImage(SPRITE_SHEETS.squid.inactivePath);
-        fish1 = p.loadImage('../images/fish1Resized_BW.png');
-        fish2 = p.loadImage('../images/fish2Resized_BW.png');
-        trans = p.loadImage('../images/transparency.png');
-        shark1 = p.loadImage('../images/shark1Resized.png');
-        shark2 = p.loadImage('../images/shark2Resized.png');
         fishScoreBoardImg = p.loadImage('./images/fish_scoreboard.png');
     };
 
@@ -288,6 +287,7 @@ const sketch = (p) => {
         getFps: () => p.frameRate(),
         getSteps: () => gameClock.totalSteps, // movement steps since the page loaded
         fishBoids: () => fishFlocks.flatMap(({ boids }) => boids), // for scripted checks
+        sharkBoids: () => flockShark.boids,
         millis: () => p.millis(),
         get squidBoid() {
             return squidFlock.boids[0]; // for scripted checks of the squid's aim and learning
@@ -301,6 +301,7 @@ const sketch = (p) => {
             });
         },
         getState: () => ({
+            sizesDevice,
             numFishKilled,
             isGameOver,
             isFeeding,
@@ -362,7 +363,6 @@ const sketch = (p) => {
                 x: spawnPoints[i + 5][0],
                 y: spawnPoints[i + 5][1],
                 FlockRef: flockShark,
-                imgs: { shark1, shark2 },
                 index: i,
                 maxSpeed: p.random(11, 14),
                 getAreSharksFeeding,
@@ -384,7 +384,6 @@ const sketch = (p) => {
                         x: spawnPoints[j][0],
                         y: spawnPoints[j][1],
                         FlockRef: flock,
-                        imgs: { fish1, fish2, trans },
                         gameFishSprite,
                         index: i,
                         maxSpeed: p.random(8, 9),
@@ -478,9 +477,7 @@ const sketch = (p) => {
 
         bloodClouds = bloodClouds.filter((bc) => !bc.isDone); // finished clouds used to be drawn (blank) forever
 
-        drawBloodClouds();
-
-        bloodClouds.forEach((bc) => bc.draw(p.millis()));
+        drawBloodClouds(); // once per frame (they used to be drawn twice, twice as dark as the art)
 
         // movement runs at a fixed number of steps per second, so the game plays at the same
         // speed on every computer, browser and screen
@@ -542,7 +539,11 @@ const sketch = (p) => {
         p.textSize(25);
         p.fill('#6db5fc');
         p.stroke('#6db5fc');
-        p.text('click and hold to eat the fish', getWidth() / 2 - 30, p.windowHeight / 2);
+        p.text(
+            IS_TOUCH_SCREEN ? 'touch and hold to eat the fish' : 'click and hold to eat the fish',
+            getWidth() / 2 - 30,
+            p.windowHeight / 2,
+        );
         p.text('avoid the squid', getWidth() / 2 - 30, p.windowHeight / 2 + INSTRUCTION_LINE_GAP);
     };
 
@@ -583,6 +584,32 @@ const sketch = (p) => {
         if (!isGameOver) {
             goHere(p.mouseX, p.mouseY);
         }
+    };
+
+    // Touch: the first finger works like the mouse. p5 is told where it is (mouseX/mouseY, which the
+    // sharks, fish, squid, ripples and cursor all read), and returning false stops the browser
+    // scrolling, zooming, selecting or opening a menu on a long press. It also stops the browser's
+    // copy of each touch as mouse events, so a tap doesn't press twice.
+    const followTouch = () => {
+        const touch = p.touches && p.touches[0];
+        if (!touch) return;
+        p.mouseX = touch.x;
+        p.mouseY = touch.y;
+    };
+    p.touchStarted = () => {
+        followTouch();
+        p.mousePressed();
+        return false;
+    };
+    p.touchMoved = () => {
+        followTouch();
+        p.mouseDragged();
+        return false;
+    };
+    p.touchEnded = () => {
+        if (p.touches && p.touches.length) return false; // another finger is still down
+        p.mouseReleased();
+        return false;
     };
 
     p.mousePressed = () => {

@@ -14,6 +14,9 @@ Built from the git history. Newest first.
 - Sprite viewer (dev): every sprite sheet side by side on the game's sea, with size sliders the game picks up.
 - Fixed: blood and ink clouds showed a straight edge as they faded, and blood clouds drew off-centre.
 - The squid is greyed out only during its cooldown after a touch (full colour otherwise); fish it knocks loose blink while they can't be eaten.
+- Touch controls for phones and tablets (touch and hold to feed, drag to steer).
+- Speed cap now applies to every boid; blood clouds drawn once (lighter, as the art is); new sprite sizes (bigger squid, blood and ink clouds).
+- Sprite viewer: sizes per phone and tablet (with screen outlines), and adjustable hit areas for fish, sharks and the squid; the game uses the closest device's sizes.
 - README rewritten with a gameplay GIF, screenshots and credits.
 
 ## 2026-05-17

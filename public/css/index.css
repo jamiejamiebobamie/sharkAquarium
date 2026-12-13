@@ -22,6 +22,12 @@ body {
     overflow: hidden;
     width: 100%;
     position: fixed;
+
+    /* touch screens: no scrolling, pinch zoom, double-tap zoom, pull-to-refresh or long-press menu */
+    touch-action: none;
+    overscroll-behavior: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 #sketch-holder {
@@ -58,6 +64,7 @@ body {
     color: #cfe3ff;
     font: 12px monospace;
     cursor: default;
+    touch-action: pan-y; /* the page blocks touch scrolling; the tuner still scrolls */
     user-select: none;
 }
 

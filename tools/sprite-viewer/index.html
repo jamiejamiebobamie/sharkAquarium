@@ -12,6 +12,11 @@
         <canvas id="stage"></canvas>
         <aside id="controls">
             <h1>Sprite viewer</h1>
+            <label class="row device-row">
+                <span>Device</span>
+                <select id="device"></select>
+            </label>
+            <label class="check"><input id="landscape" type="checkbox" /> Landscape</label>
             <label class="row">
                 <span>Sea colour</span>
                 <input id="progress" type="range" min="0" max="40" step="1" value="0" />
@@ -24,17 +29,21 @@
             </label>
             <label class="check"><input id="tint" type="checkbox" checked /> In-game tint (fish, sharks)</label>
             <label class="check"><input id="inactive" type="checkbox" /> Squid greyed out (after a touch)</label>
-            <h2>Sizes</h2>
+            <label class="check"><input id="hits" type="checkbox" checked /> Hit areas (fish, sharks, squid)</label>
+            <h2>Sizes for this device</h2>
             <div id="sizes"></div>
             <div class="actions">
                 <button id="copy" type="button">Copy values</button>
-                <button id="reset" type="button">Reset</button>
+                <button id="reset" type="button">Reset this device</button>
                 <a href="/" target="_blank">Open the game</a>
             </div>
             <textarea id="copy-box" rows="8" hidden></textarea>
             <p class="note">
-                Sizes are kept on this computer and used by the game on localhost (reload it). To keep them for good,
-                Copy values and paste them into <code>public/js/SpriteSheets.js</code>.
+                Each device keeps its own sizes and hit areas, saved on this computer as you change them; the game on
+                localhost uses them (reload it; add <code>?device=iphone</code> etc. to try a device's sizes on this
+                screen). A shark eats a fish, and the squid touches a shark, when their hit areas overlap.
+                <b>Copy values</b> copies every device's sizes: paste them as <code>DEVICE_SIZES</code> in
+                <code>public/js/SpriteSheets.js</code> to keep them.
             </p>
         </aside>
         <script type="module" src="./viewer.js"></script>

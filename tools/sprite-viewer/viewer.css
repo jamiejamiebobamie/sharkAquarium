@@ -93,3 +93,17 @@ textarea {
     margin: 8px 0 0;
     color: #9fb6d6;
 }
+
+.device-row {
+    grid-template-columns: 70px 1fr;
+}
+
+#device {
+    width: 100%;
+    font: inherit;
+}
+
+.row .sub {
+    padding-left: 22px;
+    color: #9fb6d6;
+}

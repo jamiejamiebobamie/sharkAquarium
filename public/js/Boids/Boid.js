@@ -17,7 +17,6 @@ export class BaseBoid extends P5Boid {
         y,
         FlockRef = { index: 0 },
         maxSpeed = 8,
-        imgs = {},
         getAreSharksFeeding = () => {},
         getIsGameOver = () => {},
     }) {
@@ -33,8 +32,6 @@ export class BaseBoid extends P5Boid {
             FlockRef.index * -1 * p.random(-10, 10) + 1 * p.random(-2, 2),
         );
         this.tintColor = [150, 150, 150, p.random(200, 255)];
-        this.imgs = imgs; // anim info
-        this.lastImage = undefined; // anim info
         this.getAreSharksFeeding = getAreSharksFeeding;
         this.getIsGameOver = getIsGameOver;
 
@@ -58,15 +55,6 @@ export class BaseBoid extends P5Boid {
         this.position = p5.Vector.lerp(prev, latest, alpha);
         this.render();
         this.position = latest;
-    }
-
-    getIsImgChange() {
-        let percentOfMaxSpeed = this.velocity.mag() / this.maxSpeed;
-        percentOfMaxSpeed = isNaN(percentOfMaxSpeed) ? 0.0 : percentOfMaxSpeed;
-        const randomFrac = Math.random() / 2;
-        const inversePercentChanceOfChange = 0.5;
-        const isChange = randomFrac + (percentOfMaxSpeed / 5) * Math.random() > inversePercentChanceOfChange;
-        return isChange;
     }
 
     flock(boids, { sepMult = 1.7, aliMult = 1.5, cohMult = 1.5 }, desiredSeparation) {
@@ -93,7 +81,8 @@ export class BaseBoid extends P5Boid {
         // Update velocity
         this.velocity.add(this.acceleration);
         // Limit speed
-        this.velocity.limit(this.maxSpeed * this.p.deltaTime);
+        // per fixed step (see FixedStepClock); p5 0.6 has no deltaTime, so this used to be limit(NaN): no cap at all
+        this.velocity.limit(this.maxSpeed);
         this.position.add(this.velocity);
         // Reset accelertion to 0 each cycle
         this.acceleration.mult(0);

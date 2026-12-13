@@ -28,7 +28,6 @@ export const TUNING = {
         idleForce: 0.05, // steering-force cap while idle
     },
     squid: {
-        hitRadius: 60, // px between squid and shark centres that counts as a touch (the squid is drawn larger now)
         hitCooldownMs: 3000, // after a touch, the squid jets off and can't touch again for this long
         // shoots: a fast jet, then coasting while the water slows it down
         shotIntervalActiveMs: 900, // ms of coasting between shoots while hunting
@@ -59,6 +58,7 @@ export const TUNING = {
         showAim: 0, // dev: 1 = draw a crosshair where it's aiming (gold during the windup)
     },
     game: {
+        gameSpeed: 1, // how fast everything moves: 1 = normal, 0.5 = half speed, 2 = double (0 pauses movement)
         squidStealAmount: 3, // eaten fish the sharks lose each time the squid touches one
     },
 };

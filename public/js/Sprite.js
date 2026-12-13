@@ -107,8 +107,24 @@ export class Sprite {
             ctx.translate(this.posX, this.posY);
             if (this.rotation) ctx.rotate(this.rotation);
             if (alpha < 255) ctx.globalAlpha *= Math.max(0, alpha) / 255;
-            // Draw the cropped frame onto the canvas
-            ctx.drawImage(source, sx, sy, this.spriteWidth, this.spriteHeight, -width / 2, -height / 2, width, height);
+            // Draw the cropped frame onto the canvas. A frame past the sheet's right edge is an
+            // intentional empty frame (the game-over shark's last one): draw nothing rather than
+            // ask the browser to crop outside the image (older Safari throws on that).
+            const sourceWidth = source.width || 0;
+            if (sx + this.spriteWidth <= sourceWidth) {
+                const h = Math.min(this.spriteHeight, source.height || this.spriteHeight);
+                ctx.drawImage(
+                    source,
+                    sx,
+                    sy,
+                    this.spriteWidth,
+                    h,
+                    -width / 2,
+                    -height / 2,
+                    width,
+                    (height * h) / this.spriteHeight,
+                );
+            }
             ctx.restore();
 
             if (!this.isStopped) {

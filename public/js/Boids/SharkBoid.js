@@ -13,7 +13,6 @@ export class SharkBoid extends BaseBoid {
         getAreSharksFeeding,
         getIsGameOver,
         index = 0,
-        imgs = { shark1: undefined, shark2: undefined },
     }) {
         super({ p, getWidth, x, y, FlockRef, maxSpeed, getAreSharksFeeding, getIsGameOver });
 
@@ -27,21 +26,9 @@ export class SharkBoid extends BaseBoid {
         // shark attack and seek logic
         this.goHere = this.p.createVector(0, 0);
         // - - -
-        this.imgs = imgs; // anim info
-        this.lastImage = imgs.shark1; // anim info
-
         this.tintColor = [150, 150, 150, this.p.random(200, 255)];
         this.gameSharkSprite = gameSharkSprite;
         this.time = 0;
-    }
-
-    getSharkImg() {
-        const isChange = this.getIsImgChange();
-        if (isChange) {
-            const lastImg = this.lastImage;
-            this.lastImage = lastImg == this.imgs.shark1 ? this.imgs.shark2 : this.imgs.shark1;
-        }
-        return this.lastImage;
     }
 
     step() {
@@ -143,7 +130,6 @@ export class SharkBoid extends BaseBoid {
 
         this.p.rotate(theta);
         const [r, g, b, a] = this.tintColor;
-        // this.p.image(this.getSharkImg(), -100, 0);
         this.gameSharkSprite.draw(this.p.millis(), { tint: [r, g, b], alpha: a });
         this.p.pop();
     }
