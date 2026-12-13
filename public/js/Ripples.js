@@ -43,7 +43,7 @@ export class Ripples {
         // one colour for every ripple this frame (was parsed again for each ripple)
         const color = isSharksInKillZone ? p.color('#ff0000ff') : p.color(rippleColor.toString());
         const progress = numFishKilled / TOTAL_NUM_FISH;
-        this.ripples.forEach(ripple => {
+        this.ripples.forEach((ripple) => {
             if (ripple.isDone) return;
             ripple.updateRipples(p.millis());
             ripple.draw(p, color, progress, isSharksInKillZone);
@@ -51,14 +51,12 @@ export class Ripples {
     }
 }
 
-
-
 export class Ripple {
     constructor(position, startTimeMillis = 0, updateIntervalMillis = 100) {
         this.position = position;
         this.lastUpdateTimeMillis = startTimeMillis;
         this.diameter = 7;
-        this.opacity = .15;
+        this.opacity = 0.15;
         this.updateIntervalMillis = updateIntervalMillis;
         this.opacityUpdateAmt = 0.007;
         this.diameterUpdateAmt = 10;
@@ -70,7 +68,7 @@ export class Ripple {
         this.position = position;
         this.lastUpdateTimeMillis = 0;
         this.diameter = 7;
-        this.opacity = .15;
+        this.opacity = 0.15;
         this.isDone = false;
         this.random = Math.random() * 3;
     }
@@ -78,14 +76,16 @@ export class Ripple {
     updateRipples(gameTimeMillis) {
         this.lastUpdateTimeMillis = gameTimeMillis;
         this.opacity -= this.opacityUpdateAmt;
-        if (this.opacity < 0) { this.isDone = true; }
-        this.diameter += (this.diameterUpdateAmt + this.random);
+        if (this.opacity < 0) {
+            this.isDone = true;
+        }
+        this.diameter += this.diameterUpdateAmt + this.random;
     }
 
     // color: this frame's ripple colour (shared by all ripples; only its alpha is changed here)
     draw(p, color, progress, isSharksInKillZone) {
         if (this.isDone) return;
-        color.setAlpha(this.opacity * 255)
+        color.setAlpha(this.opacity * 255);
         p.stroke(color);
         p.strokeWeight(isSharksInKillZone ? 4 : 3);
         p.noFill();

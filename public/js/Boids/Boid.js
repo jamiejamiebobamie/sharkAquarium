@@ -1,4 +1,3 @@
-
 class P5Boid {
     constructor({ p, getWidth }) {
         this.p = p;
@@ -7,7 +6,17 @@ class P5Boid {
 }
 
 export class BaseBoid extends P5Boid {
-    constructor({ p, getWidth, x, y, FlockRef = { index: 0 }, maxSpeed = 8, imgs = {}, getAreSharksFeeding = () => { }, getIsGameOver = () => { } }) {
+    constructor({
+        p,
+        getWidth,
+        x,
+        y,
+        FlockRef = { index: 0 },
+        maxSpeed = 8,
+        imgs = {},
+        getAreSharksFeeding = () => {},
+        getIsGameOver = () => {},
+    }) {
         super({ p, getWidth });
         this.acceleration = p.createVector(0, 0);
         this.position = p.createVector(x, y);
@@ -15,7 +24,10 @@ export class BaseBoid extends P5Boid {
         this.FlockRef = FlockRef;
         this.maxSpeed = maxSpeed;
         this.storedMaxSpeed = maxSpeed;
-        this.velocity = p.createVector(FlockRef.index * -1 * p.random(-10, 10) + 1 * p.random(-2, 2), FlockRef.index * -1 * p.random(-10, 10) + 1 * p.random(-2, 2))
+        this.velocity = p.createVector(
+            FlockRef.index * -1 * p.random(-10, 10) + 1 * p.random(-2, 2),
+            FlockRef.index * -1 * p.random(-10, 10) + 1 * p.random(-2, 2),
+        );
         this.tintColor = [150, 150, 150, p.random(200, 255)];
         this.imgs = imgs; // anim info
         this.lastImage = undefined; // anim info
@@ -28,18 +40,17 @@ export class BaseBoid extends P5Boid {
 
     getIsImgChange() {
         let percentOfMaxSpeed = this.velocity.mag() / this.maxSpeed;
-        percentOfMaxSpeed = (isNaN(percentOfMaxSpeed) ? 0.0 : percentOfMaxSpeed);
+        percentOfMaxSpeed = isNaN(percentOfMaxSpeed) ? 0.0 : percentOfMaxSpeed;
         const randomFrac = Math.random() / 2;
         const inversePercentChanceOfChange = 0.5;
-        const isChange = (randomFrac + percentOfMaxSpeed / 5 * Math.random()) > inversePercentChanceOfChange;
+        const isChange = randomFrac + (percentOfMaxSpeed / 5) * Math.random() > inversePercentChanceOfChange;
         return isChange;
     }
 
     flock(boids, { sepMult = 1.7, aliMult = 1.5, cohMult = 1.5 }, desiredSeparation) {
-
-        var sep = this.separate(boids, desiredSeparation);   // Separation
-        var ali = this.align(boids);      // Alignment
-        var coh = this.cohesion(boids);   // Cohesion
+        var sep = this.separate(boids, desiredSeparation); // Separation
+        var ali = this.align(boids); // Alignment
+        var coh = this.cohesion(boids); // Cohesion
 
         // Arbitrarily weight these forces
         sep.mult(sepMult);
@@ -71,7 +82,7 @@ export class BaseBoid extends P5Boid {
         var count = 0;
         for (var i = 0; i < boids.length; i++) {
             var d = p5.Vector.dist(this.position, boids[i].position);
-            if ((d > 0) && (d < desiredSeparation)) {
+            if (d > 0 && d < desiredSeparation) {
                 var diff = p5.Vector.sub(this.position, boids[i].position);
                 diff.normalize();
                 diff.div(d);
@@ -97,7 +108,7 @@ export class BaseBoid extends P5Boid {
         var count = 0;
         for (var i = 0; i < boids.length; i++) {
             var d = p5.Vector.dist(this.position, boids[i].position);
-            if ((d > 0) && (d < neighbordist)) {
+            if (d > 0 && d < neighbordist) {
                 sum.add(boids[i].velocity);
                 count++;
             }
@@ -120,7 +131,7 @@ export class BaseBoid extends P5Boid {
         var count = 0;
         for (var i = 0; i < boids.length; i++) {
             var d = p5.Vector.dist(this.position, boids[i].position);
-            if ((d > 0) && (d < neighborDist)) {
+            if (d > 0 && d < neighborDist) {
                 sum.add(boids[i].position);
                 count++;
             }
@@ -134,15 +145,13 @@ export class BaseBoid extends P5Boid {
     }
 
     seek(target) {
-        var desired = p5.Vector.sub(target, this.position);  // A vector pointing from the location to the target
+        var desired = p5.Vector.sub(target, this.position); // A vector pointing from the location to the target
         // Normalize desired and scale to maximum speed
         desired.normalize();
         desired.mult(this.maxSpeed);
         // Steering = Desired minus Velocity
         var steer = p5.Vector.sub(desired, this.velocity);
-        steer.limit(this.maxForce);  // Limit to maximum steering force
+        steer.limit(this.maxForce); // Limit to maximum steering force
         return steer;
     }
 }
-
-

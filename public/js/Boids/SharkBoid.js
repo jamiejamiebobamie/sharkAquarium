@@ -1,12 +1,23 @@
-import { BaseBoid } from "./Boid.js";
-import { TUNING } from "../Tuning.js";
-
+import { BaseBoid } from './Boid.js';
+import { TUNING } from '../Tuning.js';
 
 export class SharkBoid extends BaseBoid {
-    constructor({ p, getWidth, gameSharkSprite, x, y, FlockRef = { index: 0 }, maxSpeed, getAreSharksFeeding, getIsGameOver, index = 0, imgs = { shark1: undefined, shark2: undefined } }) {
+    constructor({
+        p,
+        getWidth,
+        gameSharkSprite,
+        x,
+        y,
+        FlockRef = { index: 0 },
+        maxSpeed,
+        getAreSharksFeeding,
+        getIsGameOver,
+        index = 0,
+        imgs = { shark1: undefined, shark2: undefined },
+    }) {
         super({ p, getWidth, x, y, FlockRef, maxSpeed, getAreSharksFeeding, getIsGameOver });
 
-        this.velocity = p.createVector(Math.random() * - 1 + Math.random(), Math.random() * - 1 + Math.random());
+        this.velocity = p.createVector(Math.random() * -1 + Math.random(), Math.random() * -1 + Math.random());
 
         // shark circling logic
         this.index = index;
@@ -42,18 +53,17 @@ export class SharkBoid extends BaseBoid {
         // const animSpeed = this.velocity.mag() / this.maxSpeed * 75;
         // this.gameSharkSprite.updateAnimSpeed(animSpeed);
 
-        const animSpeed = 200 - this.velocity.mag() / this.maxSpeed * 125;
+        const animSpeed = 200 - (this.velocity.mag() / this.maxSpeed) * 125;
         this.gameSharkSprite.updateAnimSpeed(animSpeed);
 
         if (isFeeding == true) {
             this.maxSpeed = this.storedMaxSpeed + TUNING.shark.feedingSpeedBonus;
             this.maxForce = TUNING.shark.feedingForce;
-
         } else {
             this.maxSpeed = this.storedMaxSpeed;
             this.maxForce = TUNING.shark.idleForce;
 
-            const animSpeed = 500 - this.velocity.mag() / this.maxSpeed * 400;
+            const animSpeed = 500 - (this.velocity.mag() / this.maxSpeed) * 400;
             this.gameSharkSprite.updateAnimSpeed(animSpeed);
 
             // const animSpeed = this.velocity.mag() / this.maxSpeed * 1000;
@@ -68,9 +78,12 @@ export class SharkBoid extends BaseBoid {
         const isGameOver = this.getIsGameOver();
         const desiredSeparation = this.circleRadius * 1.5;
         const { sepMult, aliMult, cohMult, attackMult, attackMultFeeding, attackMultGameOver } = TUNING.shark;
-        super.flock(boids, { sepMult, aliMult, cohMult }
+        super.flock(
+            boids,
+            { sepMult, aliMult, cohMult },
             // isFeeding ? { sepMult: 1.5, aliMult: 1.5, cohMult: 1.5 }
-            , desiredSeparation)
+            desiredSeparation,
+        );
         var atk = this.attack(boids); // Attack
         atk.mult(isGameOver ? attackMultGameOver : isFeeding ? attackMultFeeding : attackMult);
         this.applyForce(atk);
@@ -86,10 +99,12 @@ export class SharkBoid extends BaseBoid {
             var d = p5.Vector.dist(onScreenPos, this.position);
             // seek the midpoint of the screen if the sharks start going offscreen
             if (this.p.millis() > this.time + 2000) {
-                console.log({ dist: d > offScreenDist, noBoids: !boids.length, isGameOver, isFeeding })
+                console.log({ dist: d > offScreenDist, noBoids: !boids.length, isGameOver, isFeeding });
                 this.time = this.p.millis();
             }
-            return d > offScreenDist || !boids.length || isGameOver ? this.seek(onScreenPos) : this.p.createVector(0, 0);
+            return d > offScreenDist || !boids.length || isGameOver
+                ? this.seek(onScreenPos)
+                : this.p.createVector(0, 0);
         } else if (isFeeding) {
             if (p5.Vector.dist(this.position, this.goHere) <= this.circleRadius * 4.0) {
                 return this.getForceTowardsCirclePosition();
@@ -116,20 +131,20 @@ export class SharkBoid extends BaseBoid {
     }
 
     getForceTowardsMouse() {
-        return this.seek(this.goHere);;
+        return this.seek(this.goHere);
     }
 
     render() {
         var theta = this.velocity.heading() + this.p.radians(90);
 
         this.p.fill(127);
-        this.p.fill("#003366")
+        this.p.fill('#003366');
         this.p.stroke('#0052A2');
         this.p.push();
         this.p.translate(this.position.x, this.position.y);
 
         this.p.rotate(theta);
-        const [r, g, b, a] = this.tintColor
+        const [r, g, b, a] = this.tintColor;
         // this.p.image(this.getSharkImg(), -100, 0);
         this.gameSharkSprite.draw(this.p.millis(), { tint: [r, g, b], alpha: a });
         this.p.pop();

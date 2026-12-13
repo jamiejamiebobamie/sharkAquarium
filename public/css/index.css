@@ -1,30 +1,30 @@
 body {
- /* background-color: #003366; */
- background-color: #001d3b;
- /* #011a33; */
- /* font-family: courier; */
- /* font-style: normal; */
- /* padding: 15px; */
- /* margin: 40px; */
- display:flex;
- flex-direction: column;
- align-items: center;
- justify-content: center;
- user-select: none;
- -moz-user-select: none;
- -webkit-user-drag: none;
- -webkit-user-select: none;
- -ms-user-select: none;
- /* user-drag
+    /* background-color: #003366; */
+    background-color: #001d3b;
+    /* #011a33; */
+    /* font-family: courier; */
+    /* font-style: normal; */
+    /* padding: 15px; */
+    /* margin: 40px; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    /* user-drag
  user-drag: none; */
 
-height: 100%;
-overflow: hidden;
-width: 100%;
-position: fixed;
+    height: 100%;
+    overflow: hidden;
+    width: 100%;
+    position: fixed;
 }
 
-#sketch-holder{
+#sketch-holder {
     /* margin: 5px; */
     /* padding:25px; */
     /* user-drag: none; */
@@ -39,8 +39,9 @@ position: fixed;
     height: 100dvh;
     overflow: hidden;
 
-    cursor: url('/images/sharkCursor.svg') 16 16, pointer;
-
+    cursor:
+        url('/images/sharkCursor.svg') 16 16,
+        pointer;
 }
 
 /* dev-only tuner (public/js/DevPanel.js) */
@@ -93,7 +94,7 @@ position: fixed;
     color: #ffd700;
 }
 
-#dev-panel input[type="number"] {
+#dev-panel input[type='number'] {
     width: 60px;
     font: inherit;
 }

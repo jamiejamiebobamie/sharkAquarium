@@ -4,13 +4,16 @@ import { SquidBoid } from './Boids/SquidBoid.js';
 import { SharkFlock, FishFlock, SquidFlock } from './Flock.js';
 import { Sprite } from './Sprite.js';
 import { Ripples } from './Ripples.js';
-import { Scoreboard } from './Scoreboard.js'
+import { Scoreboard } from './Scoreboard.js';
 import { Timers } from './Timers.js';
 import { TUNING } from './Tuning.js';
 
 // Dev tools (the tuner, window.__sharkGame, ?eat=) load only on this machine or
 // a LAN address (for testing on a phone or iPad), never on the live site.
-const IS_DEV = /^(localhost|127\.0\.0\.1|\[::1\]|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$/.test(window.location.hostname);
+const IS_DEV =
+    /^(localhost|127\.0\.0\.1|\[::1\]|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$/.test(
+        window.location.hostname,
+    );
 
 // IMGS - - - -IMGS
 let bloodCloud;
@@ -39,7 +42,7 @@ const MAX_WINDOW_WIDTH = 4000;
 const NUM_SHARKS = 3; // per game
 const TOTAL_NUM_FISH = NUM_FISH_FLOCKS * NUM_FISH;
 const BLOOD_RED_COLOR = '#880808';
-const SEA_BLUE_BACKGROUND_COLOR = "#003366";
+const SEA_BLUE_BACKGROUND_COLOR = '#003366';
 const NUM_SEAWEED_STRANDS = 2;
 const NUM_SQUIDS = 1; // per game (how many fish a touch steals: TUNING.game.squidStealAmount)
 // Canvas pixels per screen pixel, capped: a retina iPad otherwise draws 4x the
@@ -77,31 +80,30 @@ let backgroundGradient; // cached: rebuilt only when its colours or the window h
 let backgroundGradientKey;
 
 const sketch = (p) => {
-
     const getAreSharksFeeding = () => isFeeding;
 
     const getIsGameOver = () => isGameOver;
 
-    const computeRippleColor = progress => {
+    const computeRippleColor = (progress) => {
         rippleColor = p.lerpColor(p.color('#017efbff'), p.color('#f96969ff'), progress);
-    }
+    };
 
-    const computeBackgroundColor = progress => {
+    const computeBackgroundColor = (progress) => {
         backgroundColor = p.lerpColor(p.color(SEA_BLUE_BACKGROUND_COLOR), p.color(BLOOD_RED_COLOR), progress);
-    }
+    };
 
     const doRespawnFishLogic = () => {
         if (isGameOver) return false;
         numFishKilled -= 1;
         updateVisuals();
         return true;
-    }
+    };
 
     const updateVisuals = () => {
-        progress = numFishKilled / TOTAL_NUM_FISH
+        progress = numFishKilled / TOTAL_NUM_FISH;
         computeRippleColor(progress);
         computeBackgroundColor(progress);
-    }
+    };
 
     const doFishDeathLogic = ({ posX, posY, velocity }) => {
         numFishKilled += 1;
@@ -109,7 +111,7 @@ const sketch = (p) => {
 
         if (isGameOver) isFeeding = false;
         else {
-            fishRespawnTimeout.forEach(timeout => timers.clear(timeout));
+            fishRespawnTimeout.forEach((timeout) => timers.clear(timeout));
             fishRespawnTimeout = [];
             fishRespawnTimeout.push(restartFishRespawn(3000));
         }
@@ -121,7 +123,7 @@ const sketch = (p) => {
         const bc = new Sprite({
             p,
             spriteSheet: bloodCloud,
-            animScale: .45,
+            animScale: 0.45,
             posX: posX,
             posY: posY,
             spriteWidth: 352,
@@ -134,23 +136,23 @@ const sketch = (p) => {
             cleanupFunc: () => {
                 bc.isDone = true;
                 timers.clear(bcScaleIntervalRef);
-            }
+            },
         });
         const bcScaleIntervalRef = timers.setInterval(() => {
-            const scale = .30 * (bc.currentFrame / bc.totalFrames);
-            bc.updateAnimScale(.45 + scale);
-        }, bc.animSpeed)
+            const scale = 0.3 * (bc.currentFrame / bc.totalFrames);
+            bc.updateAnimScale(0.45 + scale);
+        }, bc.animSpeed);
         bloodClouds.push(bc);
-    }
+    };
 
     const flashScoreboard = () => {
         scoreBoardOpacity = 2;
         timers.clear(intervalRef);
         intervalRef = timers.setInterval(() => {
             if (scoreBoardOpacity <= 0) timers.clear(intervalRef);
-            scoreBoardOpacity -= .1;
+            scoreBoardOpacity -= 0.1;
         }, 100);
-    }
+    };
 
     // A squid touched a shark: the sharks lose up to TUNING.game.squidStealAmount
     // eaten fish, which burst back out where it happened, and the squid leaves an ink cloud.
@@ -169,7 +171,7 @@ const sketch = (p) => {
         const ink = new Sprite({
             p,
             spriteSheet: inkCloudImg,
-            animScale: .5,
+            animScale: 0.5,
             posX,
             posY,
             spriteWidth: 352,
@@ -177,10 +179,12 @@ const sketch = (p) => {
             totalFrames: 6,
             animSpeed: 160,
             rotation: Math.random() * Math.PI * 2,
-            cleanupFunc: () => { ink.isDone = true; }
+            cleanupFunc: () => {
+                ink.isDone = true;
+            },
         });
         inkClouds.push(ink);
-    }
+    };
 
     p.preload = () => {
         fish1 = p.loadImage('../images/fish1Resized_BW.png');
@@ -198,8 +202,7 @@ const sketch = (p) => {
         gameFishImg = p.loadImage('./images/spritesheets/gamefish_sprite_sheet2.png');
         squidImg = p.loadImage('./images/spritesheets/enemysquid_sprite_sheet.png');
         squidInactiveImg = p.loadImage('./images/spritesheets/enemysquid_sprite_sheet_inactive.png');
-
-    }
+    };
 
     p.setup = () => {
         p.pixelDensity(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_DENSITY));
@@ -223,39 +226,39 @@ const sketch = (p) => {
             // {heightAdjustment: 0, scale: 1.5},
         ];
         const seaweedHorizontalPlacement = [
-            // 0, 
+            // 0,
             getWidth() * (1 / 16),
-            // getWidth() * (2 / 16), getWidth() * (14 / 16), 
+            // getWidth() * (2 / 16), getWidth() * (14 / 16),
             getWidth() * (15 / 16),
             // getWidth()
         ];
-        Array(NUM_SEAWEED_STRANDS).fill(0).forEach((_, i) => {
-            const strand = new Sprite({
-                p,
-                spriteSheet: seaweedImg,
-                animScale: sizeGroups[i].scale,
-                posX: seaweedHorizontalPlacement[i],
-                posY: p.windowHeight - 180 + sizeGroups[i].heightAdjustment,
-                spriteWidth: 111,
-                spriteHeight: 429,
-                totalFrames: 8,
-                animSpeed: 300,
-                animDelayInMillis: Math.abs(p.sin(Math.PI * i * 100)) * 100,
-                isRepeat: true
+        Array(NUM_SEAWEED_STRANDS)
+            .fill(0)
+            .forEach((_, i) => {
+                const strand = new Sprite({
+                    p,
+                    spriteSheet: seaweedImg,
+                    animScale: sizeGroups[i].scale,
+                    posX: seaweedHorizontalPlacement[i],
+                    posY: p.windowHeight - 180 + sizeGroups[i].heightAdjustment,
+                    spriteWidth: 111,
+                    spriteHeight: 429,
+                    totalFrames: 8,
+                    animSpeed: 300,
+                    animDelayInMillis: Math.abs(p.sin(Math.PI * i * 100)) * 100,
+                    isRepeat: true,
+                });
+                seaweed.push(strand);
             });
-            seaweed.push(strand);
-        });
-
-
 
         gameFishSprite = new Sprite({
             p,
-            spriteSheet: gameFishImg,//gameSharkImg,
-            animScale: 1,//.2,
+            spriteSheet: gameFishImg, //gameSharkImg,
+            animScale: 1, //.2,
             posX: 0,
             posY: 0,
             spriteWidth: 55,
-            spriteHeight: 100,//100,
+            spriteHeight: 100, //100,
             totalFrames: 7,
             animSpeed: 100, // 50 (fast) to 1000 (slow) ... maybe anim.stop() then play on interval if not "isFeeding"?
             isRepeat: true,
@@ -265,7 +268,7 @@ const sketch = (p) => {
         sharkCursorSprite = new Sprite({
             p,
             spriteSheet: sharkCursor,
-            animScale: .15,
+            animScale: 0.15,
             posX: p.mouseX,
             posY: p.mouseY,
             spriteWidth: 269,
@@ -273,7 +276,7 @@ const sketch = (p) => {
             totalFrames: 9,
             animSpeed: 75,
             isRepeat: true,
-            isStopped: true
+            isStopped: true,
         });
 
         gameOverSharkSprite = new Sprite({
@@ -286,31 +289,28 @@ const sketch = (p) => {
             spriteHeight: 385,
             totalFrames: 9,
             animSpeed: 150,
-            animDelayInMillis: 1000,//500,
+            animDelayInMillis: 1000, //500,
             cleanupFunc: () => {
                 isRemoveGameOverShark = true;
                 p.cursor(p.ARROW);
             },
-            duringAnimPlayFunc: ({
-                totalFrames,
-                currentFrame
-            }) => {
-                if ((currentFrame + 5) >= totalFrames) isRemoveSharks = true;
-            }
+            duringAnimPlayFunc: ({ totalFrames, currentFrame }) => {
+                if (currentFrame + 5 >= totalFrames) isRemoveSharks = true;
+            },
         });
         resetGame();
 
         if (IS_DEV) import('./DevPanel.js').then(({ mountDevPanel }) => mountDevPanel(devHandle));
-    }
+    };
 
     // Dev-only handle for the dev panel and for scripted checks (headless browser).
     const devHandle = {
         TUNING,
         getFps: () => p.frameRate(),
         // eat n live fish, as if the sharks caught them (to test the squids without playing)
-        eatFish: n => {
+        eatFish: (n) => {
             const alive = fishFlocks.flatMap(({ boids }) => boids.filter(({ isDead }) => !isDead));
-            alive.slice(0, n).forEach(fish => {
+            alive.slice(0, n).forEach((fish) => {
                 fish.isDead = true;
                 doFishDeathLogic({ posX: fish.position.x, posY: fish.position.y, velocity: fish.velocity });
             });
@@ -322,12 +322,15 @@ const sketch = (p) => {
             bloodClouds: bloodClouds.length,
             squidTouches,
             timers: timers.ids.size, // live timeouts/intervals (leak check)
-            squids: squidFlock.boids.map(squid => ({ isActive: squid.getIsActive(), x: Math.round(squid.position.x), y: Math.round(squid.position.y) })),
+            squids: squidFlock.boids.map((squid) => ({
+                isActive: squid.getIsActive(),
+                x: Math.round(squid.position.x),
+                y: Math.round(squid.position.y),
+            })),
         }),
     };
 
     function resetGame() {
-
         timers.clearAll(); // scoreboard fade, blood-cloud growth, fish respawns, shark circling
         bloodClouds = [];
         inkClouds = [];
@@ -349,8 +352,16 @@ const sketch = (p) => {
         p.noCursor();
 
         const spawnPoints = [
-            [0, 0], [getWidth(), p.windowHeight], [0, p.windowHeight], [getWidth() / 2, p.windowHeight / 2], [getWidth() / 4, 0], [0, getWidth() / 2], [0, p.windowHeight / 2], [getWidth(), p.windowHeight], [getWidth() / 1.5, p.windowHeight / 1.5]
-        ]
+            [0, 0],
+            [getWidth(), p.windowHeight],
+            [0, p.windowHeight],
+            [getWidth() / 2, p.windowHeight / 2],
+            [getWidth() / 4, 0],
+            [0, getWidth() / 2],
+            [0, p.windowHeight / 2],
+            [getWidth(), p.windowHeight],
+            [getWidth() / 1.5, p.windowHeight / 1.5],
+        ];
 
         flockShark = new SharkFlock(p, timers);
         for (var i = 0; i < NUM_SHARKS; i++) {
@@ -378,17 +389,18 @@ const sketch = (p) => {
                 maxSpeed: p.random(11, 14),
                 getAreSharksFeeding,
                 getIsGameOver,
-                gameSharkSprite
+                gameSharkSprite,
             });
             flockShark.addBoid(b);
         }
 
-        fishFlocks = Array(NUM_FISH_FLOCKS).fill(0).map((_, j) => {
-            const flock = new FishFlock(p, j);
-            flock.sharks = flockShark;
-            for (var i = 0; i < NUM_FISH; i++) {
-                var b = new FishBoid(
-                    {
+        fishFlocks = Array(NUM_FISH_FLOCKS)
+            .fill(0)
+            .map((_, j) => {
+                const flock = new FishFlock(p, j);
+                flock.sharks = flockShark;
+                for (var i = 0; i < NUM_FISH; i++) {
+                    var b = new FishBoid({
                         p,
                         getWidth,
                         x: spawnPoints[j][0],
@@ -401,12 +413,12 @@ const sketch = (p) => {
                         doDeathLogic: doFishDeathLogic,
                         flockShark,
                         getAreSharksFeeding,
-                        getIsGameOver
+                        getIsGameOver,
                     });
-                flock.addBoid(b);
-            }
-            return flock;
-        })
+                    flock.addBoid(b);
+                }
+                return flock;
+            });
         fishRespawnTimeout = [];
 
         // the squid starts near the bottom of the screen
@@ -415,7 +427,7 @@ const sketch = (p) => {
             const squidSprite = new Sprite({
                 p,
                 spriteSheet: squidInactiveImg,
-                animScale: .6,
+                animScale: 0.6,
                 posX: 0,
                 posY: 0,
                 spriteWidth: 200,
@@ -425,28 +437,30 @@ const sketch = (p) => {
                 animDelayInMillis: Math.random() * 400, // so the squids don't pulse in step
                 isRepeat: true,
             });
-            squidFlock.addBoid(new SquidBoid({
-                p,
-                getWidth,
-                x: getWidth() * (i + 1) / (NUM_SQUIDS + 1),
-                y: p.windowHeight - 120,
-                FlockRef: squidFlock,
-                maxSpeed: p.random(6, 7),
-                squidSprite,
-                squidImgs: { active: squidImg, inactive: squidInactiveImg },
-                flockShark,
-                getSharksFishCount: () => numFishKilled,
-                onSharkHit: doSquidHitLogic,
-                getAreSharksFeeding,
-                getIsGameOver
-            }));
+            squidFlock.addBoid(
+                new SquidBoid({
+                    p,
+                    getWidth,
+                    x: (getWidth() * (i + 1)) / (NUM_SQUIDS + 1),
+                    y: p.windowHeight - 120,
+                    FlockRef: squidFlock,
+                    maxSpeed: p.random(6, 7),
+                    squidSprite,
+                    squidImgs: { active: squidImg, inactive: squidInactiveImg },
+                    flockShark,
+                    getSharksFishCount: () => numFishKilled,
+                    onSharkHit: doSquidHitLogic,
+                    getAreSharksFeeding,
+                    getIsGameOver,
+                }),
+            );
         }
     }
 
     const restartFishRespawn = (delay = 3000) => {
         return timers.setTimeout(() => {
             if (isGameOver || numFishKilled <= 0) {
-                fishRespawnTimeout.forEach(timeout => timers.clear(timeout));
+                fishRespawnTimeout.forEach((timeout) => timers.clear(timeout));
                 fishRespawnTimeout = [];
                 return;
             }
@@ -461,54 +475,49 @@ const sketch = (p) => {
                 fishRespawnTimeout.push(restartFishRespawn(timeDelay > 1000 ? timeDelay : 1000));
             }
         }, delay);
-    }
+    };
 
     const getWidth = () => {
         return p.windowWidth < MAX_WINDOW_WIDTH ? p.windowWidth : MAX_WINDOW_WIDTH;
-    }
+    };
 
     p.windowResized = () => {
         p.resizeCanvas(getWidth(), p.windowHeight);
 
         gameOverSharkSprite.updateAnimPos({
             posX: getWidth() / 2 - 50,
-            posY: p.windowHeight / 2
-        })
+            posY: p.windowHeight / 2,
+        });
 
         // seaweed.forEach(strand => strand.draw(p.millis()));
-
-    }
+    };
 
     p.draw = () => {
-
         drawBackground(); // fills the whole canvas, so no p.background() underneath
 
         // Print current FPS and remaining enemies to the canvas
         p.fill('black');
 
         let currentFPS = Math.floor(p.frameRate());
-        p.text("FPS: " + currentFPS, 40, 40);
-        p.text("Enemies Alive: " + numFishKilled, 40, 60);
+        p.text('FPS: ' + currentFPS, 40, 40);
+        p.text('Enemies Alive: ' + numFishKilled, 40, 60);
 
-        if (!isScreenClickedOnce)
-            showInstructions();
+        if (!isScreenClickedOnce) showInstructions();
 
-        if (isRemoveGameOverShark)
-            showResetText();
+        if (isRemoveGameOverShark) showResetText();
 
-        bloodClouds = bloodClouds.filter(bc => !bc.isDone); // finished clouds used to be drawn (blank) forever
+        bloodClouds = bloodClouds.filter((bc) => !bc.isDone); // finished clouds used to be drawn (blank) forever
 
         drawBloodClouds();
 
-        bloodClouds.forEach(bc => bc.draw(p.millis()));
+        bloodClouds.forEach((bc) => bc.draw(p.millis()));
 
-        fishFlocks.forEach(fishFlock => fishFlock.run());
+        fishFlocks.forEach((fishFlock) => fishFlock.run());
 
-        if (isGameOver && !isRemoveGameOverShark)
-            gameOverSharkSprite.draw(p.millis());
+        if (isGameOver && !isRemoveGameOverShark) gameOverSharkSprite.draw(p.millis());
 
-        inkClouds = inkClouds.filter(ink => !ink.isDone);
-        inkClouds.forEach(ink => ink.draw(p.millis()));
+        inkClouds = inkClouds.filter((ink) => !ink.isDone);
+        inkClouds.forEach((ink) => ink.draw(p.millis()));
 
         if (!isRemoveSharks) flockShark.run();
 
@@ -517,7 +526,7 @@ const sketch = (p) => {
         // seaweed.forEach(strand => strand.draw(p.millis()));
 
         // const update = gameSharkSprite.animSpeed - (flockShark.boids[0].velocity.mag() / flockShark.boids[0].maxSpeed) * gameSharkSprite.animSpeed / 2
-        // gameSharkSprite.updateAnimSpeed(update); 
+        // gameSharkSprite.updateAnimSpeed(update);
         // gameSharkSprite.draw(p.millis());
 
         if (!isRemoveGameOverShark)
@@ -525,26 +534,29 @@ const sketch = (p) => {
 
         if (!isGameOver) {
             if (isFeeding && ripples.shouldUpdateRipples(p.millis())) {
-                ripples.updateRipples(p, p.millis(),);
+                ripples.updateRipples(p, p.millis());
             }
             const isSharksInKillZone = isGetSharksInKillZone(flockShark);
             ripples.draw(p, rippleColor, numFishKilled, TOTAL_NUM_FISH, isSharksInKillZone);
             sharkCursorSprite.updateAnimPos({ posX: p.mouseX, posY: p.mouseY });
             sharkCursorSprite.draw(p.millis());
         }
-    }
+    };
 
     const drawBackground = () => {
         const key = `${backgroundColor.toString()}|${progress}|${p.windowHeight}`;
         if (key !== backgroundGradientKey) {
             backgroundGradient = p.drawingContext.createLinearGradient(0, 0, 0, p.windowHeight);
             backgroundGradient.addColorStop(0, backgroundColor.toString());
-            backgroundGradient.addColorStop(1, p.lerpColor(p.color('#001d3b'), p.color(backgroundColor), progress).toString());
+            backgroundGradient.addColorStop(
+                1,
+                p.lerpColor(p.color('#001d3b'), p.color(backgroundColor), progress).toString(),
+            );
             backgroundGradientKey = key;
         }
         p.drawingContext.fillStyle = backgroundGradient;
         p.drawingContext.fillRect(0, 0, getWidth(), p.windowHeight);
-    }
+    };
 
     const showInstructions = () => {
         p.strokeWeight(1);
@@ -552,7 +564,7 @@ const sketch = (p) => {
         p.fill('#6db5fc');
         p.stroke('#6db5fc');
         p.text('click and hold to eat the fish', getWidth() / 2 - 30, p.windowHeight / 2);
-    }
+    };
 
     const showResetText = () => {
         p.strokeWeight(1);
@@ -564,33 +576,34 @@ const sketch = (p) => {
         p.text('thanks for playing!', getWidth() / 2 - 20, p.windowHeight / 2 - 40);
         p.textSize(30);
         p.text('(click to reset)', getWidth() / 2 - 30, p.windowHeight / 2 + 25);
-    }
+    };
 
     const drawBloodClouds = () => {
-        bloodClouds.forEach(bc => bc.draw(p.millis()));
-
-    }
+        bloodClouds.forEach((bc) => bc.draw(p.millis()));
+    };
 
     const isGetSharksInKillZone = (flockShark) => {
         let isInDistance = false;
-        flockShark.boids.forEach(shark => {
-            isInDistance = isInDistance || ((shark.dieRadius * 3) >= p5.Vector.dist(shark.position, p.createVector(p.mouseX, p.mouseY)));
+        flockShark.boids.forEach((shark) => {
+            isInDistance =
+                isInDistance ||
+                shark.dieRadius * 3 >= p5.Vector.dist(shark.position, p.createVector(p.mouseX, p.mouseY));
         });
         return isInDistance;
-    }
+    };
 
     const goHere = (mouseX, mouseY) => {
         if (isFeeding) {
             for (let i = 0; i < flockShark.boids.length; i++) {
-                flockShark.boids[i].goHere = p.createVector(mouseX, mouseY)
+                flockShark.boids[i].goHere = p.createVector(mouseX, mouseY);
             }
         }
-    }
+    };
     p.mouseDragged = () => {
         if (!isGameOver) {
             goHere(p.mouseX, p.mouseY);
         }
-    }
+    };
 
     p.mousePressed = () => {
         if (isGameOver && isRemoveGameOverShark && isRemoveSharks && !isReset) {
@@ -602,7 +615,7 @@ const sketch = (p) => {
             goHere(p.mouseX, p.mouseY);
             flockShark.startSharkCirclePositionsInterval();
         }
-    }
+    };
     p.mouseReleased = () => {
         if (isGameOver && isRemoveGameOverShark && isRemoveSharks && isReset) {
             resetGame();
@@ -610,8 +623,7 @@ const sketch = (p) => {
         isFeeding = false;
         sharkCursorSprite.stop();
         flockShark.clearUpdateSharkCirclePositionsInterval();
-
-    }
+    };
 };
 
 new p5(sketch);

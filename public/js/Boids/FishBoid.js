@@ -1,9 +1,19 @@
-import { BaseBoid } from "./Boid.js";
-import { TUNING } from "../Tuning.js";
-
+import { BaseBoid } from './Boid.js';
+import { TUNING } from '../Tuning.js';
 
 export class FishBoid extends BaseBoid {
-    constructor({ p, gameFishSprite, getWidth, getAreSharksFeeding, getIsGameOver, FlockRef = { index: 0 }, maxSpeed, doDeathLogic = () => { }, flockShark, imgs = { fish1: undefined, fish2: undefined, trans: undefined } }) {
+    constructor({
+        p,
+        gameFishSprite,
+        getWidth,
+        getAreSharksFeeding,
+        getIsGameOver,
+        FlockRef = { index: 0 },
+        maxSpeed,
+        doDeathLogic = () => {},
+        flockShark,
+        imgs = { fish1: undefined, fish2: undefined, trans: undefined },
+    }) {
         super({ p, getWidth, FlockRef, maxSpeed, flockShark, getAreSharksFeeding, getIsGameOver });
         this.borderAmt = 20.0;
         this.isDead = false;
@@ -31,7 +41,10 @@ export class FishBoid extends BaseBoid {
             this.safeUntil = this.p.millis() + TUNING.fish.escapeGraceMs;
         } else {
             this.position = this.p.createVector(Math.random() * this.getWidth(), Math.random() * this.p.windowHeight);
-            this.velocity = this.p.createVector(this.getWidth() / 2 - this.position.x, this.p.windowHeight / 2 - this.position.y).normalize().mult(this.maxSpeed);
+            this.velocity = this.p
+                .createVector(this.getWidth() / 2 - this.position.x, this.p.windowHeight / 2 - this.position.y)
+                .normalize()
+                .mult(this.maxSpeed);
         }
         this.isDead = false;
         return true;
@@ -56,7 +69,7 @@ export class FishBoid extends BaseBoid {
         if (isFeeding == true && !this.isDead) {
             this.maxSpeed = this.storedMaxSpeed + TUNING.fish.feedingSpeedBonus;
 
-            const animSpeed = 200 - this.velocity.mag() / this.maxSpeed * 125;
+            const animSpeed = 200 - (this.velocity.mag() / this.maxSpeed) * 125;
             this.gameFishSprite.updateAnimSpeed(animSpeed);
 
             // possibly...
@@ -64,7 +77,7 @@ export class FishBoid extends BaseBoid {
         } else {
             this.maxSpeed = this.storedMaxSpeed;
 
-            const animSpeed = 500 - this.velocity.mag() / this.maxSpeed * 400;
+            const animSpeed = 500 - (this.velocity.mag() / this.maxSpeed) * 400;
             this.gameFishSprite.updateAnimSpeed(animSpeed);
         }
         this.borders();
@@ -86,7 +99,7 @@ export class FishBoid extends BaseBoid {
         for (var i = 0; i < this.flockShark.boids.length; i++) {
             var distToMouse = p5.Vector.dist(this.position, this.p.createVector(this.p.mouseX, this.p.mouseY));
             var distToShark = p5.Vector.dist(this.position, this.flockShark.boids[i].position);
-            const death = distToMouse < (this.dieRadius * 2) && distToShark < this.dieRadius;
+            const death = distToMouse < this.dieRadius * 2 && distToShark < this.dieRadius;
             if (death) {
                 died = death || died;
                 this.isDead = true;
@@ -108,7 +121,7 @@ export class FishBoid extends BaseBoid {
         var theta = this.velocity.heading() + this.p.radians(90);
         // var theta = this.velocity.heading() + this.p.radians(180);
         this.p.fill(127);
-        this.p.fill("#003366")
+        this.p.fill('#003366');
         this.p.stroke('#0052A2');
         this.p.push();
         this.p.translate(this.position.x, this.position.y);
@@ -129,20 +142,21 @@ export class FishBoid extends BaseBoid {
         if (!!this.flockShark && !!this.flockShark.boids && !!this.flockShark.boids.length) {
             const desiredSeparationFromShark = TUNING.fish.fleeDistance;
 
-            const closeSharks = this.flockShark.boids
-                .filter(
-                    ({ position }) => p5.Vector.dist(this.position, position) < desiredSeparationFromShark
-                );
+            const closeSharks = this.flockShark.boids.filter(
+                ({ position }) => p5.Vector.dist(this.position, position) < desiredSeparationFromShark,
+            );
 
-            const dirAway = !closeSharks.length ? this.p.createVector(0.0, 0.0) : closeSharks.reduce(
-                (acc, { position }) => acc.add(position), this.p.createVector(0.0, 0.0)
-            ).div(closeSharks.length)
-                .normalize()
-                .mult(-1);
+            const dirAway = !closeSharks.length
+                ? this.p.createVector(0.0, 0.0)
+                : closeSharks
+                      .reduce((acc, { position }) => acc.add(position), this.p.createVector(0.0, 0.0))
+                      .div(closeSharks.length)
+                      .normalize()
+                      .mult(-1);
 
             // console.log({ dirAway, closeSharks, mag: dirAway.mag(), firs: "first", bool: dirAway.mag() > 0 })
             if (dirAway.mag() > 0) {
-            // console.log({ dirAway, closeSharks })
+                // console.log({ dirAway, closeSharks })
                 dirAway.mult(this.maxSpeed);
                 dirAway.sub(this.velocity);
                 dirAway.limit(this.maxForce);
@@ -151,7 +165,7 @@ export class FishBoid extends BaseBoid {
 
             return dirAway;
         } else {
-            console.log({ hey: "hi" })
+            console.log({ hey: 'hi' });
             return this.p.createVector(0, 0);
         }
     }

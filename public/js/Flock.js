@@ -26,14 +26,16 @@ export class SharkFlock extends Flock {
         this.lastMilli = 0;
     }
 
-    getLastCirclePosUpdate(){
-        return  this.lastCirclePosUpdate;
+    getLastCirclePosUpdate() {
+        return this.lastCirclePosUpdate;
     }
 
     startSharkCirclePositionsInterval() {
         // a second press before a release used to stack a second interval (sharks circled faster and faster)
         this.clearUpdateSharkCirclePositionsInterval();
-        const tick = () => { this.lastCirclePosUpdate += 45; };
+        const tick = () => {
+            this.lastCirclePosUpdate += 45;
+        };
         this.intervalTimeout = this.timers
             ? this.timers.setInterval(tick, this.circlePosUpdateInterval)
             : setInterval(tick, this.circlePosUpdateInterval); // 30
@@ -44,7 +46,6 @@ export class SharkFlock extends Flock {
         else clearInterval(this.intervalTimeout);
         this.intervalTimeout = undefined;
     }
-
 }
 
 export class FishFlock extends Flock {
@@ -64,7 +65,7 @@ export class FishFlock extends Flock {
     respawn(doRespawnFishLogic, amtToRespawn = this.boids.length, spawnAt) {
         let count = 0;
         let isGameOver = false;
-        this.boids.forEach(boid => {
+        this.boids.forEach((boid) => {
             if (!isGameOver && count < amtToRespawn) {
                 if (boid.isDead) {
                     isGameOver = !boid.respawn(doRespawnFishLogic, spawnAt);

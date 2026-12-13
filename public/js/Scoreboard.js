@@ -10,13 +10,13 @@ export class Scoreboard {
         this.getWidth = getWidth;
         this.score = 0;
         this.fishScoreImg = fishScoreImg;
-        this.imageScale = .6;
+        this.imageScale = 0.6;
         this.imgWidth = 400 * this.imageScale;
         this.imgHeight = 345 * this.imageScale;
-        this.horizontalPlacement = (this.imgWidth / 2) + 40;
-        this.verticalPlacement = (this.imgHeight / 2) + 10;
+        this.horizontalPlacement = this.imgWidth / 2 + 40;
+        this.verticalPlacement = this.imgHeight / 2 + 10;
         this.goldColor = p.color('#FFD700');
-        this.blackColor = p.color("black");
+        this.blackColor = p.color('black');
         this.darkGoldColor = p.color('#42380299');
     }
 
@@ -29,7 +29,13 @@ export class Scoreboard {
         const ctx = this.p.drawingContext;
         ctx.save();
         ctx.globalAlpha = v / 255;
-        ctx.drawImage(board, this.getWidth() - this.horizontalPlacement - this.imgWidth / 2, this.verticalPlacement - this.imgHeight / 2, this.imgWidth, this.imgHeight);
+        ctx.drawImage(
+            board,
+            this.getWidth() - this.horizontalPlacement - this.imgWidth / 2,
+            this.verticalPlacement - this.imgHeight / 2,
+            this.imgWidth,
+            this.imgHeight,
+        );
         ctx.restore();
         this.p.strokeWeight(1);
         this.p.textSize(30);

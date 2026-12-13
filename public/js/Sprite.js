@@ -1,7 +1,23 @@
 import { getTinted } from './TintCache.js';
 
 export class Sprite {
-    constructor({ spriteSheet = undefined, rotation = 0, isStopped = false, animScale = 1, posX = 0, posY = 0, spriteWidth = 0, spriteHeight = 0, totalFrames = 0, animSpeed = 200, animDelayInMillis = 0, isRepeat = false, cleanupFunc = () => { }, duringAnimPlayFunc = () => { }, p }) {
+    constructor({
+        spriteSheet = undefined,
+        rotation = 0,
+        isStopped = false,
+        animScale = 1,
+        posX = 0,
+        posY = 0,
+        spriteWidth = 0,
+        spriteHeight = 0,
+        totalFrames = 0,
+        animSpeed = 200,
+        animDelayInMillis = 0,
+        isRepeat = false,
+        cleanupFunc = () => {},
+        duringAnimPlayFunc = () => {},
+        p,
+    }) {
         this.spriteSheet = spriteSheet; // p5.js image object
         this.spriteWidth = spriteWidth;
         this.spriteHeight = spriteHeight;
@@ -84,7 +100,7 @@ export class Sprite {
             const sy = 0; // Row 0 on your sprite sheet
             const width = this.spriteWidth * this.animScale;
             const height = this.spriteHeight * this.animScale;
-            const source = tint ? getTinted(this.spriteSheet, tint) : (this.spriteSheet.canvas || this.spriteSheet);
+            const source = tint ? getTinted(this.spriteSheet, tint) : this.spriteSheet.canvas || this.spriteSheet;
 
             const ctx = this.p.drawingContext;
             ctx.save();
@@ -96,12 +112,12 @@ export class Sprite {
             ctx.restore();
 
             if (!this.isStopped) {
-                const isDoNextFrame = (currMilli - this.animStartTimeMillis) > ((this.currentFrame + 1) * this.animSpeed);
+                const isDoNextFrame = currMilli - this.animStartTimeMillis > (this.currentFrame + 1) * this.animSpeed;
                 if (isDoNextFrame) {
                     this.duringAnimPlayFunc({
                         totalFrames: this.totalFrames,
                         currentFrame: this.currentFrame,
-                        currMilli
+                        currMilli,
                     });
 
                     const isAnimOver = this.currentFrame + 1 >= this.totalFrames;
