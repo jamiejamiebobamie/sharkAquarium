@@ -1,0 +1,38 @@
+# Changelog
+
+Built from the git history. Newest first.
+
+## Unreleased (2026-12-13)
+
+- Squid enemy: wakes up while you feed, chases the sharks and knocks eaten fish loose (3 per touch).
+- Much faster: tinted sprites are cached instead of re-tinted every frame (11–18 FPS → 60).
+- Fixed: phone viewport, a timer leak per eaten fish, sharks circling faster after a double press, reset without a fresh click from the second game on.
+- Static site for Netlify (Node server removed); dev tuner, oxlint and Prettier added.
+
+## 2026-05-17
+
+- Hammerhead and fish sprite sheets (second versions) tested; files moved into `public/js/Boids/`.
+- Favicon and the fish scoreboard; refactor.
+
+## 2026-05-15
+
+- Ripples where you feed, and the animated shark cursor.
+- Classes for the boids and sprites; blood clouds when a fish is eaten.
+
+## 2026-05-14
+
+- Revival: the game-over shark sprite sheet, and code fixes.
+
+## 2019-02 (original version)
+
+- Phaser 3 experiments, later removed; README.
+- The sharks go where the player touches instead of seeking the closest fish.
+- End-game tracker; fish respawning.
+- Fish die when a shark overlaps them; sharks home in only on live fish.
+- Shark tracking on screen press; shark spawn points; faster sharks while feeding.
+- Fish spawn points in the corners; alternate fish skins for smoother animation.
+- Fish and shark images on the boids, rotated to their heading; colour scheme; first deploy to Heroku.
+
+## 2019-01
+
+- First commit: the p5.js flocking example (`boids.js`), then `boid.js` built from it, and `boi.js`, an attempt without p5's helpers.

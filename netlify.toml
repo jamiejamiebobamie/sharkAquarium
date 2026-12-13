@@ -1,0 +1,5 @@
+# Netlify serves public/ as it is: the game is plain HTML + JS modules (p5 from a CDN),
+# so there is no build step. package.json only holds local dev tools (lint, format).
+[build]
+  publish = "public"
+  command = ""

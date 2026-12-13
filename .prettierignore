@@ -1,0 +1,6 @@
+node_modules
+media
+package-lock.json
+public/images
+public/js/sketch copy.js
+netlify.toml

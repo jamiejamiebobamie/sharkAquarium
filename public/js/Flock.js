@@ -16,28 +16,33 @@ export class Flock {
 }
 
 export class SharkFlock extends Flock {
-    constructor(p) {
+    // timers (optional): the game's Timers, so a reset also clears the circling interval
+    constructor(p, timers) {
         super(p);
+        this.timers = timers;
         this.lastCirclePosUpdate = 0;
         this.intervalTimeout = undefined;
-        this.circlePosUpdateInterval = 100;//200; // 100
+        this.circlePosUpdateInterval = 100;
         this.lastMilli = 0;
-
     }
 
     getLastCirclePosUpdate(){
-        // const diff = this.p.millis() - this.lastMilli;
-        // this.lastMilli = diff;
-        // this.circlePosUpdateInterval = diff;
         return  this.lastCirclePosUpdate;
     }
 
     startSharkCirclePositionsInterval() {
-        this.intervalTimeout = setInterval(() => { this.lastCirclePosUpdate += 45; }, this.circlePosUpdateInterval) // 30
+        // a second press before a release used to stack a second interval (sharks circled faster and faster)
+        this.clearUpdateSharkCirclePositionsInterval();
+        const tick = () => { this.lastCirclePosUpdate += 45; };
+        this.intervalTimeout = this.timers
+            ? this.timers.setInterval(tick, this.circlePosUpdateInterval)
+            : setInterval(tick, this.circlePosUpdateInterval); // 30
     }
 
     clearUpdateSharkCirclePositionsInterval() {
-        clearInterval(this.intervalTimeout);
+        if (this.timers) this.timers.clear(this.intervalTimeout);
+        else clearInterval(this.intervalTimeout);
+        this.intervalTimeout = undefined;
     }
 
 }
@@ -55,17 +60,24 @@ export class FishFlock extends Flock {
         }
     }
 
-    respawn(doRespawnFishLogic, amtToRespawn = this.boids.length) {
+    // spawnAt (optional): { x, y } to respawn at, e.g. fish escaping a shark hit by a squid
+    respawn(doRespawnFishLogic, amtToRespawn = this.boids.length, spawnAt) {
         let count = 0;
         let isGameOver = false;
         this.boids.forEach(boid => {
             if (!isGameOver && count < amtToRespawn) {
                 if (boid.isDead) {
-                    isGameOver = !boid.respawn(doRespawnFishLogic);
+                    isGameOver = !boid.respawn(doRespawnFishLogic, spawnAt);
                     if (!isGameOver) count++;
                 }
             }
         });
         return count;
+    }
+}
+
+export class SquidFlock extends Flock {
+    constructor(p) {
+        super(p);
     }
 }

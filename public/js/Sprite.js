@@ -1,3 +1,5 @@
+import { getTinted } from './TintCache.js';
+
 export class Sprite {
     constructor({ spriteSheet = undefined, rotation = 0, isStopped = false, animScale = 1, posX = 0, posY = 0, spriteWidth = 0, spriteHeight = 0, totalFrames = 0, animSpeed = 200, animDelayInMillis = 0, isRepeat = false, cleanupFunc = () => { }, duringAnimPlayFunc = () => { }, p }) {
         this.spriteSheet = spriteSheet; // p5.js image object
@@ -65,7 +67,12 @@ export class Sprite {
         this.currentFrame = 0;
     }
 
-    draw(currMilli) {
+    // Draws the current frame centred on (posX, posY) in the current transform.
+    //   tint  (optional) [r, g, b], multiplied in like p5's tint(); cached, see TintCache.js
+    //   alpha (optional) 0..255, like tint()'s 4th value
+    // Draws straight to the canvas instead of through p5's image(), which
+    // re-tints the whole sheet on every call while a tint is set.
+    draw(currMilli, { tint, alpha = 255 } = {}) {
         if (!this.isAnimPlaying) {
             this.animStartTimeMillis = currMilli + this.animDelay;
             this.isAnimPlaying = true;
@@ -75,13 +82,18 @@ export class Sprite {
             // Calculate source X position of current frame
             const sx = this.currentFrame * this.spriteWidth;
             const sy = 0; // Row 0 on your sprite sheet
+            const width = this.spriteWidth * this.animScale;
+            const height = this.spriteHeight * this.animScale;
+            const source = tint ? getTinted(this.spriteSheet, tint) : (this.spriteSheet.canvas || this.spriteSheet);
 
-            this.p.push();
-            this.p.translate(this.posX, this.posY);
-            this.p.rotate(this.rotation);
+            const ctx = this.p.drawingContext;
+            ctx.save();
+            ctx.translate(this.posX, this.posY);
+            if (this.rotation) ctx.rotate(this.rotation);
+            if (alpha < 255) ctx.globalAlpha *= Math.max(0, alpha) / 255;
             // Draw the cropped frame onto the canvas
-            this.p.image(this.spriteSheet, 0, 0, this.spriteWidth * this.animScale, this.spriteHeight * this.animScale, sx, sy, this.spriteWidth, this.spriteHeight);
-            this.p.pop();
+            ctx.drawImage(source, sx, sy, this.spriteWidth, this.spriteHeight, -width / 2, -height / 2, width, height);
+            ctx.restore();
 
             if (!this.isStopped) {
                 const isDoNextFrame = (currMilli - this.animStartTimeMillis) > ((this.currentFrame + 1) * this.animSpeed);

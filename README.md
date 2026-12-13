@@ -2,9 +2,14 @@ This is a repository for a project that utilizes the p5.js boid-simulation code 
 
 https://p5js.org/examples/simulate-flocking.html
 
-The live site is:
+## Running it
 
-https://shark-aquarium.herokuapp.com
+The game is a static site: everything it serves is in `public/` (plain HTML and JS modules, with p5.js from a CDN). There is no build step.
+
+- **Play locally:** `npm install` once, then `npm run dev` and open http://localhost:14000. Press **U** for the dev tuner (localhost and LAN addresses only).
+- **Deploy:** Netlify, from the GitHub repo. `netlify.toml` sets the publish folder to `public` with no build command.
+- **Checks:** `npm run lint` (oxlint), `npm run format` (Prettier).
+- **Docs:** open work is in [docs/BACKLOG.md](docs/BACKLOG.md), finished work in [docs/DONE.md](docs/DONE.md), history in [CHANGELOG.md](CHANGELOG.md).
 
 Touch and hold the mouse or screen (if viewing the site on a mobile device) to control the shark.
 When the shark collides with the fish, the fish disappear (as if eaten).

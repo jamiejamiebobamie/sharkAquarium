@@ -40,11 +40,13 @@ export class Ripples {
     }
 
     draw(p, rippleColor, numFishKilled, TOTAL_NUM_FISH, isSharksInKillZone) {
+        // one colour for every ripple this frame (was parsed again for each ripple)
+        const color = isSharksInKillZone ? p.color('#ff0000ff') : p.color(rippleColor.toString());
+        const progress = numFishKilled / TOTAL_NUM_FISH;
         this.ripples.forEach(ripple => {
+            if (ripple.isDone) return;
             ripple.updateRipples(p.millis());
-            const progress = numFishKilled / TOTAL_NUM_FISH;
-
-            ripple.draw(p, rippleColor, progress, isSharksInKillZone);
+            ripple.draw(p, color, progress, isSharksInKillZone);
         });
     }
 }
@@ -80,11 +82,11 @@ export class Ripple {
         this.diameter += (this.diameterUpdateAmt + this.random);
     }
 
-    draw(p, rippleColor, progress, isSharksInKillZone) {
+    // color: this frame's ripple colour (shared by all ripples; only its alpha is changed here)
+    draw(p, color, progress, isSharksInKillZone) {
         if (this.isDone) return;
-        const c = p.lerpColor(p.color(rippleColor.toString()), p.color('#ff0000ff'), isSharksInKillZone ? 1 : 0);
-        c.setAlpha(this.opacity * 255)
-        p.stroke(c);
+        color.setAlpha(this.opacity * 255)
+        p.stroke(color);
         p.strokeWeight(isSharksInKillZone ? 4 : 3);
         p.noFill();
         p.ellipse(this.position.x, this.position.y, this.diameter);
